@@ -1,0 +1,124 @@
+"use client";
+import { useCallback, useEffect, useState } from "react";
+import Compte from "@/components/Compte";
+import type { Instantane } from "@/lib/types";
+
+const CLE = "liveinteract-code";
+const LETTRES = ["A", "B", "C", "D"];
+
+export default function Animateur() {
+  const [code, setCode] = useState("");
+  const [saisie, setSaisie] = useState("");
+  const [snap, setSnap] = useState<Instantane | null>(null);
+  const [decalage, setDecalage] = useState(0);
+  const [erreur, setErreur] = useState("");
+  const [choixTotal, setChoixTotal] = useState<number | null>(null);
+  const [auto, setAuto] = useState(false);
+  const [confirme, setConfirme] = useState<"" | "rejouer" | "effacer">("");
+
+  const agir = useCallback(
+    async (action: string, extra: object = {}, c = code) => {
+      try {
+        const r = await fetch("/api/animateur", { method: "POST", headers: { "content-type": "application/json", "x-code": encodeURIComponent(c) }, body: JSON.stringify({ action, ...extra }) });
+        const b = await r.json();
+        if (!r.ok) {
+          setErreur(b.erreur ?? "Erreur.");
+          if (r.status === 401) {
+            sessionStorage.removeItem(CLE);
+            setCode("");
+          }
+          return;
+        }
+        setErreur("");
+        setSnap(b);
+        setDecalage(b.maintenant - Date.now());
+      } catch {
+        setErreur("Pas de réseau.");
+      }
+    },
+    [code],
+  );
+
+  useEffect(() => {
+    const c = sessionStorage.getItem(CLE);
+    if (c) setCode(c);
+  }, []);
+  useEffect(() => {
+    if (!code) return;
+    agir("lire");
+    const i = setInterval(() => agir("lire"), 2000);
+    return () => clearInterval(i);
+  }, [code, agir]);
+
+  if (!code)
+    return (
+      <main className="mobile">
+        <h1>Animateur</h1>
+        <form onSubmit={(e) => { e.preventDefault(); sessionStorage.setItem(CLE, saisie); setCode(saisie); }}>
+          <label className="champ"><span>Code animateur</span><input type="password" value={saisie} onChange={(e) => setSaisie(e.target.value)} autoComplete="off" /></label>
+          {erreur && <p className="avis ko">{erreur}</p>}
+          <button className="principal">Entrer</button>
+        </form>
+      </main>
+    );
+
+  const jeu = snap?.jeu;
+  const q = snap?.question;
+  const banque = snap?.nbBanque ?? 1;
+  const total = choixTotal ?? banque;
+  const sur = (a: "rejouer" | "effacer") => (confirme === a ? (agir(a), setConfirme("")) : setConfirme(a));
+
+  return (
+    <main className="mobile anim">
+      <h1>Animateur</h1>
+      {erreur && <p className="avis ko" role="alert">{erreur}</p>}
+      {!snap && <p>Chargement…</p>}
+      {snap && jeu && (
+        <>
+          <p className="meta">
+            {jeu.phase === "lobby" ? "Salon" : jeu.phase === "podium" ? "Podium" : `Question ${jeu.q + 1}/${jeu.total} · ${jeu.phase === "question" ? "en cours" : "révélée"}`}
+            <Compte fin={snap.fin} decalage={decalage} />
+          </p>
+          <p>{snap.nbJoueurs} joueur{snap.nbJoueurs > 1 ? "s" : ""} · {snap.nbReponses} réponse{snap.nbReponses > 1 ? "s" : ""} · mode {jeu.auto ? "automatique" : "manuel"}</p>
+
+          {q && (
+            <div className="carte">
+              <strong>{q.texte}</strong>
+              <ol>{q.choix.map((c, i) => <li key={i} className={i === q.bonne ? "juste" : ""}>{LETTRES[i]}. {c}{snap.repartition ? ` (${snap.repartition[i]})` : ""}</li>)}</ol>
+            </div>
+          )}
+
+          {jeu.phase === "lobby" && (
+            <div className="carte">
+              <label className="champ"><span>Nombre de questions (max {banque})</span>
+                <input type="number" min={1} max={banque} value={total} onChange={(e) => setChoixTotal(Number(e.target.value))} />
+              </label>
+              <label className="option"><input type="checkbox" checked={auto} onChange={(e) => setAuto(e.target.checked)} />Enchaînement automatique</label>
+              <button className="principal" disabled={snap.nbJoueurs === 0} onClick={() => agir("lancer", { total, auto })}>Lancer la partie</button>
+            </div>
+          )}
+          {jeu.phase === "question" && <button className="principal" onClick={() => agir("reveler")}>Révéler la réponse</button>}
+          {jeu.phase === "reveal" && <button className="principal" onClick={() => agir("suivant")}>{jeu.q + 1 < jeu.total ? "Question suivante" : "Voir le podium"}</button>}
+          {jeu.phase !== "lobby" && jeu.phase !== "podium" && (
+            <label className="option"><input type="checkbox" checked={jeu.auto} onChange={(e) => agir("auto", { valeur: e.target.checked })} />Enchaînement automatique</label>
+          )}
+
+          <h2>Joueurs</h2>
+          <ul className="joueurs">
+            {(snap.tous ?? []).map((j) => (
+              <li key={j.id}>{j.rang}. {j.pseudo} <span>{j.points} pts</span><button onClick={() => agir("retirer", { id: j.id })} aria-label={`Retirer ${j.pseudo}`}>Retirer</button></li>
+            ))}
+          </ul>
+
+          <h2>Réinitialiser</h2>
+          <div className="rangee">
+            <button onClick={() => sur("rejouer")}>{confirme === "rejouer" ? "Confirmer : rejouer" : "Rejouer (garder les joueurs)"}</button>
+            <button onClick={() => sur("effacer")}>{confirme === "effacer" ? "Confirmer : tout effacer" : "Tout effacer"}</button>
+            {confirme && <button onClick={() => setConfirme("")}>Annuler</button>}
+          </div>
+          <p className="mention">Écran à projeter : <a href="/ecran">/ecran</a> (plein écran avec F11).</p>
+        </>
+      )}
+    </main>
+  );
+}

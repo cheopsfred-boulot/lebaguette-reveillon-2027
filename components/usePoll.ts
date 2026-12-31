@@ -1,0 +1,37 @@
+"use client";
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { Instantane } from "@/lib/types";
+
+/** Interroge /api/etat toutes les 2 s. `decalage` = heure du serveur moins heure de ce poste. */
+export function usePoll(joueur?: string | null, actif = true) {
+  const [snap, setSnap] = useState<Instantane | null>(null);
+  const [decalage, setDecalage] = useState(0);
+  const [hors, setHors] = useState(false);
+  const enCours = useRef(false);
+
+  const rafraichir = useCallback(async () => {
+    if (enCours.current) return;
+    enCours.current = true;
+    try {
+      const r = await fetch(`/api/etat${joueur ? `?joueur=${encodeURIComponent(joueur)}` : ""}`, { cache: "no-store" });
+      if (!r.ok) throw new Error(String(r.status));
+      const s: Instantane = await r.json();
+      setSnap(s);
+      setDecalage(s.maintenant - Date.now());
+      setHors(false);
+    } catch {
+      setHors(true);
+    } finally {
+      enCours.current = false;
+    }
+  }, [joueur]);
+
+  useEffect(() => {
+    if (!actif) return;
+    rafraichir();
+    const i = setInterval(rafraichir, 2000);
+    return () => clearInterval(i);
+  }, [rafraichir, actif]);
+
+  return { snap, decalage, hors, rafraichir };
+}
