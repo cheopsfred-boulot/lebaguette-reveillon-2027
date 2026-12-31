@@ -77,8 +77,8 @@ form { display: grid; gap: 1.2rem; }
 .podium h1 { font-size: calc(6 * var(--u)); color: var(--or); }
 .marches { display: grid; grid-template-columns: repeat(3, calc(24 * var(--u))); justify-content: center; align-items: end; gap: calc(1.5 * var(--u)); }
 .marche { display: grid; gap: .2em; align-content: start; padding: calc(1.5 * var(--u)); border-radius: calc(1.2 * var(--u)) calc(1.2 * var(--u)) 0 0; font-size: calc(2.6 * var(--u)); animation: monte .9s ease-out both; }
-.marche strong { font-size: 1.2em; overflow-wrap: anywhere; } .marche b { font-size: 2.4em; }
-.m0 { background: var(--or); color: #1b1b00; height: calc(28 * var(--u)); animation-delay: .6s; } .m1 { background: #c8cbe6; color: #10122e; height: calc(21 * var(--u)); animation-delay: .3s; } .m2 { background: #d9894a; color: #2a1200; height: calc(16 * var(--u)); }
+.marche strong { font-size: 1.2em; overflow-wrap: anywhere; } .marche b { font-size: 2em; line-height: 1; }
+.m0 { background: var(--or); color: #1b1b00; height: calc(32 * var(--u)); animation-delay: .6s; } .m1 { background: #c8cbe6; color: #10122e; height: calc(26 * var(--u)); animation-delay: .3s; } .m2 { background: #d9894a; color: #2a1200; height: calc(21 * var(--u)); }
 @keyframes monte { from { transform: translateY(60%); opacity: 0; } }
 .suite { display: flex; flex-wrap: wrap; justify-content: center; gap: .3em 2em; font-size: calc(1.8 * var(--u)); } .suite li { gap: .5em; }
 .voeux { font-size: calc(3 * var(--u)); color: var(--rose); font-weight: 800; }
