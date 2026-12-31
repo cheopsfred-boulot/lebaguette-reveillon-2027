@@ -16,8 +16,9 @@ export default function Joueur() {
   const [photo, setPhoto] = useState<string | null>(null);
   const [message, setMessage] = useState("");
   const [envoi, setEnvoi] = useState(false);
+  const [pris, setPris] = useState(false);
   const [local, setLocal] = useState<{ q: number; choix: number } | null>(null);
-  const { snap, decalage, hors, rafraichir } = usePoll(id, id !== undefined);
+  const { snap, pour, decalage, hors, rafraichir } = usePoll(id, id !== undefined);
 
   useEffect(() => {
     try {
@@ -33,12 +34,12 @@ export default function Joueur() {
 
   // Joueur inconnu du serveur (retiré, ou partie réinitialisée) : on repart du formulaire.
   useEffect(() => {
-    if (id && snap && !snap.moi) {
+    if (id && snap && pour === id && !snap.moi) {
       localStorage.removeItem(CLE);
       setId(null);
       setMessage("La partie a été réinitialisée : rejoins-la à nouveau.");
     }
-  }, [id, snap]);
+  }, [id, snap, pour]);
 
   const restant = useRestant(snap?.fin ?? null, decalage);
 
@@ -54,14 +55,18 @@ export default function Joueur() {
     }
   }
 
-  async function rejoindre(e: React.FormEvent) {
-    e.preventDefault();
+  async function rejoindre(e?: React.FormEvent, reprendre = false) {
+    e?.preventDefault();
     setEnvoi(true);
     setMessage("");
+    setPris(false);
     try {
-      const r = await fetch("/api/rejoindre", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ pseudo: saisie, photo }) });
+      const r = await fetch("/api/rejoindre", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(reprendre ? { pseudo: saisie, reprendre: true } : { pseudo: saisie, photo }) });
       const b = await r.json();
-      if (!r.ok) return setMessage(b.erreur ?? "Impossible de rejoindre.");
+      if (!r.ok) {
+        setPris(r.status === 409 && !reprendre && /déjà pris/.test(b.erreur ?? ""));
+        return setMessage(b.erreur ?? "Impossible de rejoindre.");
+      }
       localStorage.setItem(CLE, JSON.stringify(b));
       setId(b.id);
       setPseudo(b.pseudo);
@@ -97,7 +102,7 @@ export default function Joueur() {
       <main className="mobile accueil">
         <p className="kicker">{SOIREE.sousTitre}</p>
         <h1>{SOIREE.titre}</h1>
-        <form onSubmit={rejoindre}>
+        <form onSubmit={(e) => rejoindre(e)}>
           <label className="champ">
             <span>Ton pseudo</span>
             <input value={saisie} onChange={(e) => setSaisie(e.target.value)} maxLength={20} autoComplete="off" autoCapitalize="words" required />
@@ -115,6 +120,12 @@ export default function Joueur() {
             <small className="mention">Elle sera affichée sur l'écran de la soirée, à côté de ton pseudo.</small>
           </div>
           {message && <p className="avis ko" role="alert">{message}</p>}
+          {pris && (
+            <div className="reprise">
+              <p>C'est toi qui avais déjà ce pseudo, sur un autre appareil ou avant un rechargement ?</p>
+              <button type="button" className="bouton" disabled={envoi} onClick={() => rejoindre(undefined, true)}>C'est déjà mon pseudo, reprendre ma place</button>
+            </div>
+          )}
           <button className="principal" disabled={envoi || saisie.trim().length < 2}>Rejoindre la partie</button>
         </form>
       </main>

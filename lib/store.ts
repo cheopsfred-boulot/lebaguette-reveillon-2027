@@ -122,6 +122,18 @@ export async function ajouterJoueur(id: string, pseudo: string, photo: string | 
   return r.length ? "ok" : "pris";
 }
 
+/** Retrouve un joueur par son pseudo (insensible à la casse), pour « reprendre ma place » sur un autre appareil. */
+export async function trouverJoueur(pseudo: string): Promise<{ id: string; pseudo: string } | null> {
+  verifier();
+  if (!sql) {
+    for (const [id, j] of mem.joueurs) if (j.cle === cle(pseudo)) return { id, pseudo: j.pseudo };
+    return null;
+  }
+  await pret();
+  const r = await sql`select id, pseudo from li_joueurs where session = ${S} and cle = ${cle(pseudo)}`;
+  return r[0] ? { id: r[0].id as string, pseudo: r[0].pseudo as string } : null;
+}
+
 /** Photo du joueur, en base64 (JPEG redimensionné côté navigateur), ou null. Servie par /api/photo/[id]. */
 export async function lirePhoto(id: string): Promise<string | null> {
   verifier();

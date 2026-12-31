@@ -109,3 +109,6 @@ form { display: grid; gap: 1.2rem; }
 .bilan .bonnes { color: var(--vert); font-weight: 800; font-size: .72em; }
 .bilan .pts { color: var(--or); font-weight: 800; }
 .bilan .mention { text-align: center; font-size: calc(1.8 * var(--u)); }
+
+.reprise { display: grid; gap: .6rem; background: #10163f; border: 1px solid #3a4392; border-radius: .7rem; padding: .9rem 1rem; }
+.reprise p { color: var(--gris); font-size: .95rem; }

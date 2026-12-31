@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { LIMITES } from "@/lib/config";
 import { erreur, ip, json, proteger } from "@/lib/http";
-import { ajouterJoueur, limiteDepassee } from "@/lib/store";
+import { ajouterJoueur, limiteDepassee, trouverJoueur } from "@/lib/store";
 
 const PREFIXE = "data:image/jpeg;base64,";
 
@@ -21,6 +21,12 @@ export const POST = (req: Request) =>
     const b = await req.json().catch(() => null);
     const pseudo = typeof b?.pseudo === "string" ? b.pseudo.replace(/\s+/g, " ").trim().slice(0, LIMITES.pseudo) : "";
     if (pseudo.length < 2) return erreur("Choisis un pseudo d'au moins 2 caractères.");
+    if (b?.reprendre === true) {
+      // Retour sur un autre appareil, ou après un effacement du navigateur : on rend l'identifiant du pseudo existant.
+      if (limiteDepassee(`reprendre:${ip(req)}`, 60, 60)) return erreur("Trop d'essais. Réessaie dans une minute.", 429);
+      const existant = await trouverJoueur(pseudo);
+      return existant ? json(existant) : erreur("Aucun joueur n'a ce pseudo. Choisis-le comme nouveau pseudo.", 404);
+    }
     const photo = photoValide(b?.photo);
     if (photo === "invalide") return erreur("Photo non acceptée : choisis-en une autre.");
     if (limiteDepassee(`rejoindre:${ip(req)}`, LIMITES.envoisParMinute, 60)) return erreur("Trop d'essais. Réessaie dans une minute.", 429);

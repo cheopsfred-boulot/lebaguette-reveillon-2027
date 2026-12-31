@@ -7,6 +7,8 @@ export function usePoll(joueur?: string | null, actif = true) {
   const [snap, setSnap] = useState<Instantane | null>(null);
   const [decalage, setDecalage] = useState(0);
   const [hors, setHors] = useState(false);
+  // Identifiant du joueur pour lequel `snap` a été lu : un état reçu avant l'inscription ne dit rien sur le joueur.
+  const [pour, setPour] = useState<string | null>(null);
   const enCours = useRef(false);
 
   const rafraichir = useCallback(async () => {
@@ -17,6 +19,7 @@ export function usePoll(joueur?: string | null, actif = true) {
       if (!r.ok) throw new Error(String(r.status));
       const s: Instantane = await r.json();
       setSnap(s);
+      setPour(joueur ?? null);
       setDecalage(s.maintenant - Date.now());
       setHors(false);
     } catch {
@@ -33,5 +36,5 @@ export function usePoll(joueur?: string | null, actif = true) {
     return () => clearInterval(i);
   }, [rafraichir, actif]);
 
-  return { snap, decalage, hors, rafraichir };
+  return { snap, pour, decalage, hors, rafraichir };
 }
