@@ -1,14 +1,17 @@
 "use client";
 import Avatar from "@/components/Avatar";
 import Compte from "@/components/Compte";
+import Extrait from "@/components/Extrait";
 import QR from "@/components/QR";
 import { usePoll } from "@/components/usePoll";
+import { useState } from "react";
 import { SOIREE } from "@/lib/config";
 
 const LETTRES = ["A", "B", "C", "D"];
 
 export default function Ecran() {
-  const { snap, decalage, hors } = usePoll();
+  const { snap, decalage, hors } = usePoll(undefined, true, "ecran");
+  const [son, setSon] = useState(false); // le navigateur n'autorise la lecture automatique qu'après un clic
   if (!snap) return <main className="ecran vide"><h1>{SOIREE.titre}</h1></main>;
   const { jeu, question: q } = snap;
   const total = Math.max(1, snap.nbJoueurs);
@@ -17,10 +20,11 @@ export default function Ecran() {
     <main className="ecran">
       <header>
         <span>{SOIREE.titre} · {SOIREE.sousTitre}</span>
-        <p>{q ? `Question ${q.index + 1} sur ${q.total} · ${q.cat}` : jeu.phase === "bilan" ? `Bilan après ${jeu.q + 1} questions` : ""}</p>
+        <p>{q ? `Question ${q.index + 1} sur ${q.total} · ${q.cat}` : jeu.phase === "bilan" ? (snap.titreBilan ? `Fin de la manche : ${snap.titreBilan}` : `Bilan après ${jeu.q + 1} questions`) : ""}</p>
         <Compte fin={snap.fin} decalage={decalage} />
       </header>
       {hors && <p className="bandeau">Connexion perdue, on réessaie…</p>}
+      {jeu.pause > 0 && <p className="bandeau pause" role="status">⏸ Pause</p>}
 
       {jeu.phase === "lobby" && (
         <section className="salon">
@@ -28,6 +32,12 @@ export default function Ecran() {
             <h1>Rejoins la partie</h1>
             <p className="gros">Scanne le QR code et choisis un pseudo</p>
             <p className="gros nb">{snap.nbJoueurs} joueur{snap.nbJoueurs > 1 ? "s" : ""}</p>
+            <p className="quiz-choisi">Quiz : {snap.banque.titre}</p>
+            {snap.banque.extraits && (
+              <button className={`son ${son ? "actif" : ""}`} onClick={() => setSon(true)} disabled={son}>
+                {son ? "🔊 Son activé" : "🔊 Clique ici une fois pour activer le son des extraits"}
+              </button>
+            )}
           </div>
           <QR chemin="/" titre="QR code pour rejoindre la partie" />
           <ul className="pseudos">{snap.joueurs.map((j) => <li key={j.id}><Avatar id={j.id} pseudo={j.pseudo} photo={j.photo} />{j.pseudo}</li>)}</ul>
@@ -37,6 +47,7 @@ export default function Ecran() {
       {(jeu.phase === "question" || jeu.phase === "reveal") && q && (
         <section className="manche">
           <h1>{q.texte}</h1>
+          {q.media && jeu.phase === "question" && <Extrait media={q.media} essai={jeu.essai} pause={jeu.pause > 0} son={son} onSon={() => setSon(true)} />}
           <ul className="grille">
             {q.choix.map((c, i) => {
               const n = snap.repartition?.[i] ?? 0;
@@ -63,7 +74,7 @@ export default function Ecran() {
 
       {jeu.phase === "bilan" && (
         <section className="bilan">
-          <h1>Le classement</h1>
+          <h1>{snap.titreBilan ? `Classement · ${snap.titreBilan}` : "Le classement"}</h1>
           <ol>
             {snap.classement.map((c) => (
               <li key={c.id}>

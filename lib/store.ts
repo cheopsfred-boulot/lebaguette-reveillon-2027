@@ -1,13 +1,13 @@
 import { neon } from "@neondatabase/serverless";
 import { LIMITES } from "./config";
-import { QUESTIONS } from "./questions";
+import { BANQUE_DEFAUT, trouverBanque } from "./questions";
 import type { Brut, Jeu, LigneScore } from "./types";
 
 const url = process.env.DATABASE_URL;
 const sql = url ? neon(url) : null;
 const S = process.env.SESSION_ID || "defaut";
 
-const JEU_INITIAL: Jeu = { phase: "lobby", q: 0, debut: 0, auto: false, total: QUESTIONS.length };
+const JEU_INITIAL: Jeu = { phase: "lobby", q: 0, debut: 0, auto: false, total: trouverBanque(BANQUE_DEFAUT).questions.length, banque: BANQUE_DEFAUT, essai: 0, secours: false, pause: 0 };
 
 export class BaseAbsente extends Error {}
 function verifier() {
@@ -34,6 +34,10 @@ function pret() {
       sql`create table if not exists li_jeu (session text primary key, phase text not null, q int not null, debut bigint not null, auto boolean not null, total int not null)`,
       sql`create table if not exists li_joueurs (session text not null, id text not null, pseudo text not null, cle text not null, cree bigint not null, primary key (session, id), unique (session, cle))`,
       sql`alter table li_joueurs add column if not exists photo text`,
+      sql`alter table li_jeu add column if not exists banque text not null default 'reveillon'`,
+      sql`alter table li_jeu add column if not exists essai int not null default 0`,
+      sql`alter table li_jeu add column if not exists secours boolean not null default false`,
+      sql`alter table li_jeu add column if not exists pause bigint not null default 0`,
       sql`create table if not exists li_reponses (session text not null, joueur text not null, q int not null, choix int not null, points int not null, at bigint not null, primary key (session, joueur, q))`,
     ])
     .catch((e) => {
@@ -68,8 +72,8 @@ export async function lire(joueur?: string): Promise<Brut> {
   }
   await pret();
   const [, j, s, rep, m] = await sql.transaction([
-    sql`insert into li_jeu (session, phase, q, debut, auto, total) values (${S}, 'lobby', 0, 0, false, ${JEU_INITIAL.total}) on conflict do nothing`,
-    sql`select phase, q, debut::float8 as debut, auto, total from li_jeu where session = ${S}`,
+    sql`insert into li_jeu (session, phase, q, debut, auto, total, banque) values (${S}, 'lobby', 0, 0, false, ${JEU_INITIAL.total}, ${JEU_INITIAL.banque}) on conflict do nothing`,
+    sql`select phase, q, debut::float8 as debut, auto, total, banque, essai, secours, pause::float8 as pause from li_jeu where session = ${S}`,
     sql`select p.id, p.pseudo, (p.photo is not null) as photo, coalesce(sum(a.points), 0)::int as points, (count(a.points) filter (where a.points > 0))::int as bonnes from li_joueurs p join li_jeu g on g.session = p.session left join li_reponses a on a.session = p.session and a.joueur = p.id and a.q <= (case when g.phase = 'question' then g.q - 1 else g.q end) where p.session = ${S} group by p.session, p.id`,
     sql`select a.choix, count(*)::int as n from li_reponses a join li_jeu g on g.session = a.session and a.q = g.q where a.session = ${S} group by a.choix`,
     sql`select a.choix, a.points from li_reponses a join li_jeu g on g.session = a.session and a.q = g.q where a.session = ${S} and a.joueur = ${joueur ?? ""}`,
@@ -93,7 +97,7 @@ export async function transition(de: { phase: string; q: number }, vers: Jeu): P
     return true;
   }
   await pret();
-  const r = await sql`update li_jeu set phase = ${vers.phase}, q = ${vers.q}, debut = ${vers.debut}, auto = ${vers.auto}, total = ${vers.total} where session = ${S} and phase = ${de.phase} and q = ${de.q} returning 1 as ok`;
+  const r = await sql`update li_jeu set phase = ${vers.phase}, q = ${vers.q}, debut = ${vers.debut}, auto = ${vers.auto}, total = ${vers.total}, banque = ${vers.banque}, essai = ${vers.essai}, secours = ${vers.secours}, pause = ${vers.pause} where session = ${S} and phase = ${de.phase} and q = ${de.q} returning 1 as ok`;
   return r.length > 0;
 }
 
@@ -104,7 +108,18 @@ export async function ecrireJeu(j: Jeu) {
     return;
   }
   await pret();
-  await sql`insert into li_jeu (session, phase, q, debut, auto, total) values (${S}, ${j.phase}, ${j.q}, ${j.debut}, ${j.auto}, ${j.total}) on conflict (session) do update set phase = excluded.phase, q = excluded.q, debut = excluded.debut, auto = excluded.auto, total = excluded.total`;
+  await sql`insert into li_jeu (session, phase, q, debut, auto, total, banque, essai, secours, pause) values (${S}, ${j.phase}, ${j.q}, ${j.debut}, ${j.auto}, ${j.total}, ${j.banque}, ${j.essai}, ${j.secours}, ${j.pause}) on conflict (session) do update set phase = excluded.phase, q = excluded.q, debut = excluded.debut, auto = excluded.auto, total = excluded.total, banque = excluded.banque, essai = excluded.essai, secours = excluded.secours, pause = excluded.pause`;
+}
+
+/** Efface les réponses d'une question (quand elle est remplacée par sa version de secours : les choix ont changé). */
+export async function effacerReponses(q: number) {
+  verifier();
+  if (!sql) {
+    for (const [k, r] of mem.reponses) if (r.q === q) mem.reponses.delete(k);
+    return;
+  }
+  await pret();
+  await sql`delete from li_reponses where session = ${S} and q = ${q}`;
 }
 
 export async function ajouterJoueur(id: string, pseudo: string, photo: string | null = null): Promise<"ok" | "pris" | "plein"> {

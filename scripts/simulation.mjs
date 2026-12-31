@@ -19,6 +19,29 @@ verifie((await post("/api/rejoindre", { pseudo: "alice" })).status === 409, "pse
 verifie((await etat()).nbJoueurs === 5, "salon : 5 joueurs");
 verifie((await post("/api/animateur", { action: "lire" }, { "x-code": "mauvais" })).status === 401, "code animateur incorrect refusé");
 
+// --- Choix du quiz par l'animateur (au salon uniquement) ---
+const animStatut = (corps) => post("/api/animateur", corps, { "x-code": encodeURIComponent(code) });
+const avant = await anim("lire");
+const quizOk = avant.banques.filter((b) => b.nb > 0);
+verifie(avant.banques.length >= 2 && avant.banque.nb > 0 && quizOk.length >= 1, `l'animateur voit ${avant.banques.length} quiz : ${avant.banques.map((b) => `${b.id} (${b.nb})`).join(", ")}`);
+verifie((await animStatut({ action: "banque", id: "n-existe-pas" })).status === 400, "quiz inconnu refusé");
+const vide = avant.banques.find((b) => b.nb === 0);
+if (vide) verifie((await animStatut({ action: "banque", id: vide.id })).status === 400, `quiz vide (${vide.id}) refusé : « bientôt disponible »`);
+const autre = quizOk.find((b) => b.id !== avant.banque.id);
+if (autre) {
+  const apresChoix = await anim("banque", { id: autre.id });
+  verifie(apresChoix.banque.id === autre.id && apresChoix.jeu.total === autre.nb, `choix du quiz « ${autre.id} » : ${autre.nb} questions`);
+  await anim("lancer", { total: 2 });
+  const q1 = await anim("lire");
+  verifie(q1.jeu.banque === autre.id && q1.question.total === 2 && q1.question.index === 0, "la partie démarre sur le quiz choisi, limitée à 2 questions");
+  verifie((await animStatut({ action: "banque", id: avant.banque.id })).status === 409, "changer de quiz en cours de partie : refusé");
+  await anim("rejouer");
+  const rejoue = await anim("lire");
+  verifie(rejoue.jeu.phase === "lobby" && rejoue.banque.id === autre.id, "rejouer garde le quiz choisi");
+  const retour = await anim("banque", { id: avant.banque.id });
+  verifie(retour.banque.id === avant.banque.id && retour.jeu.total === avant.banque.nb, "retour au premier quiz");
+} else console.log("INFO un seul quiz non vide : test de changement de quiz ignoré");
+
 await anim("lancer", { total: 3 });
 let s = await etat(joueurs[0].id);
 verifie(s.jeu.phase === "question" && s.question.index === 0, "question 1 lancée");

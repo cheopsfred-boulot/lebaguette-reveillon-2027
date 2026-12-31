@@ -66,8 +66,8 @@ export default function Animateur() {
 
   const jeu = snap?.jeu;
   const q = snap?.question;
-  const banque = snap?.nbBanque ?? 1;
-  const total = choixTotal ?? banque;
+  const banque = snap?.banque.nb ?? 1;
+  const total = Math.min(choixTotal ?? banque, banque);
   const sur = (a: "rejouer" | "effacer") => (confirme === a ? (agir(a), setConfirme("")) : setConfirme(a));
 
   return (
@@ -85,6 +85,8 @@ export default function Animateur() {
 
           {q && (
             <div className="carte">
+              {q.media && <p className="mention">🎵 Extrait sur l'écran (vidéo {q.media.videoId}, {q.media.debut} s → {q.media.fin} s)</p>}
+              {q.secours && <p className="mention">Version de secours en cours : l'extrait n'est plus joué.</p>}
               <strong>{q.texte}</strong>
               <ol>{q.choix.map((c, i) => <li key={i} className={i === q.bonne ? "juste" : ""}>{LETTRES[i]}. {c}{snap.repartition ? ` (${snap.repartition[i]})` : ""}</li>)}</ol>
             </div>
@@ -92,6 +94,18 @@ export default function Animateur() {
 
           {jeu.phase === "lobby" && (
             <div className="carte">
+              <fieldset className="quiz">
+                <legend>Quel quiz ?</legend>
+                {snap.banques.map((b) => (
+                  <label key={b.id} className={`quiz-option ${b.nb === 0 ? "indispo" : ""}`}>
+                    <input type="radio" name="quiz" checked={snap.banque.id === b.id} disabled={b.nb === 0} onChange={() => { setChoixTotal(null); agir("banque", { id: b.id }); }} />
+                    <span>
+                      <strong>{b.titre}</strong>
+                      <small>{b.nb === 0 ? "Bientôt disponible : aucune question pour l'instant" : `${b.nb} questions · ${b.description}`}</small>
+                    </span>
+                  </label>
+                ))}
+              </fieldset>
               <label className="champ"><span>Nombre de questions (max {banque})</span>
                 <input type="number" min={1} max={banque} value={total} onChange={(e) => setChoixTotal(Number(e.target.value))} />
               </label>
@@ -100,9 +114,17 @@ export default function Animateur() {
             </div>
           )}
           {jeu.phase === "question" && <button className="principal" onClick={() => agir("reveler")}>Révéler la réponse</button>}
+          {["question", "reveal", "bilan"].includes(jeu.phase) && (
+            <div className="rangee commandes">
+              <button onClick={() => agir(jeu.pause ? "reprise" : "pause")}>{jeu.pause ? "▶ Reprendre" : "⏸ Pause"}</button>
+              {q?.media && <button onClick={() => agir("replay")}>↻ Rejouer l'extrait</button>}
+              {q?.media && jeu.phase === "question" && <button onClick={() => agir("secours")}>⚠ Extrait en panne : question de secours</button>}
+            </div>
+          )}
+          {jeu.pause > 0 && <p className="avis" role="status">Jeu en pause : chrono figé, réponses fermées.</p>}
           {(jeu.phase === "reveal" || jeu.phase === "bilan") && (
             <button className="principal" onClick={() => agir("suivant")}>
-              {jeu.phase === "reveal" && jeu.q + 1 >= jeu.total ? "Voir le podium" : jeu.phase === "reveal" && (jeu.q + 1) % JEU.bilanTousLes === 0 ? "Afficher le bilan des scores" : "Question suivante"}
+              {jeu.phase === "reveal" && jeu.q + 1 >= jeu.total ? "Voir le podium" : jeu.phase === "reveal" && (jeu.q + 1) % snap.banque.bilanTousLes === 0 ? "Afficher le bilan des scores" : "Question suivante"}
             </button>
           )}
           {jeu.phase !== "lobby" && jeu.phase !== "podium" && (
@@ -122,7 +144,7 @@ export default function Animateur() {
             <button onClick={() => sur("effacer")}>{confirme === "effacer" ? "Confirmer : tout effacer" : "Tout effacer"}</button>
             {confirme && <button onClick={() => setConfirme("")}>Annuler</button>}
           </div>
-          <p className="mention">Écran à projeter : <a href="/ecran">/ecran</a> (plein écran avec F11).</p>
+          <p className="mention">Écran à projeter : <a href="/ecran">/ecran</a> (plein écran avec F11). Pour jouer toi aussi, ouvre <a href="/" target="_blank" rel="noreferrer">la page des joueurs</a> dans un autre onglet ou sur un second appareil.</p>
         </>
       )}
     </main>

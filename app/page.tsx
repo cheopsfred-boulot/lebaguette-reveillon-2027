@@ -157,7 +157,10 @@ export default function Joueur() {
         <section>
           <p className="meta">Question {q.index + 1}/{q.total} · {q.cat}<Compte fin={snap!.fin} decalage={decalage} /></p>
           <h1 className="q">{q.texte}</h1>
-          {choisi !== null ? (
+          {q.extrait && <p className="mention">🎧 Écoute l'extrait sur l'écran</p>}
+          {jeu.pause > 0 ? (
+            <p className="avis" role="status">⏸ Pause : le jeu reprend dans un instant.</p>
+          ) : choisi !== null ? (
             <p className="avis ok" role="status">Réponse envoyée : {LETTRES[choisi]}. Réponse à la fin du temps.</p>
           ) : restant === 0 ? (
             <p className="avis ko" role="status">Temps écoulé.</p>

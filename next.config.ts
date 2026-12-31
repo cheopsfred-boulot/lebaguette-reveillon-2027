@@ -10,7 +10,8 @@ const config: NextConfig = {
           { key: "X-Robots-Tag", value: "noindex, nofollow" },
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "X-Frame-Options", value: "DENY" },
-          { key: "Referrer-Policy", value: "same-origin" },
+          // YouTube refuse de lire un extrait (erreur 153) si la page n'envoie pas au moins son origine : « same-origin » les bloquait tous.
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
         ],
       },
     ];

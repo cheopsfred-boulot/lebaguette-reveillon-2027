@@ -1,0 +1,3256 @@
+{
+  "version": 1,
+  "titre": "Réveillon 2027 : musique et télé 1982-2010",
+  "genere": "2026-12-31",
+  "manches": [
+    {
+      "numero": 1,
+      "titre": "Blind test 1982-1989"
+    },
+    {
+      "numero": 2,
+      "titre": "Blind test 1990-1999"
+    },
+    {
+      "numero": 3,
+      "titre": "Blind test 2000-2010"
+    },
+    {
+      "numero": 4,
+      "titre": "Génériques de séries"
+    },
+    {
+      "numero": 5,
+      "titre": "Génériques de dessins animés et d'émissions"
+    },
+    {
+      "numero": 6,
+      "titre": "Culture musicale et télévisuelle"
+    }
+  ],
+  "notes": [
+    "Les identifiants vidéo proviennent de recherches YouTube réelles. L'intégration de chacun a été testée dans un vrai lecteur (Chrome sans fenêtre, scripts/pack-musique-tv/tester-integration.mjs) : seules les vidéos « ok » sont utilisées. Certaines sont des versions live ou des archives, pas l'enregistrement d'origine.",
+    "Les plages debut/fin n'ont pas été écoutées : « plage-estimee » = 45 s pour une chanson, début du générique pour un générique : à confirmer à l'oreille.",
+    "Chaque extrait a une question de secours textuelle (questionSecours)."
+  ],
+  "questions": [
+    {
+      "id": "rm-1-01",
+      "manche": 1,
+      "categorie": "Blind test 1982-1989",
+      "annee": 1983,
+      "difficulte": "facile",
+      "type": "culture-secours",
+      "intitule": "Quel artiste, surnommé le « Roi de la pop », a sorti l'album Thriller ?",
+      "reponses": [
+        {
+          "id": "a",
+          "texte": "Michael Jackson"
+        },
+        {
+          "id": "b",
+          "texte": "Prince"
+        },
+        {
+          "id": "c",
+          "texte": "Madonna"
+        },
+        {
+          "id": "d",
+          "texte": "David Bowie"
+        }
+      ],
+      "bonne": "a",
+      "explication": "« Billie Jean », extrait de l'album Thriller (1982), sorti en single en 1983.",
+      "artiste": "Michael Jackson",
+      "titre": "Billie Jean",
+      "dureeReponse": 20,
+      "urlYoutube": null,
+      "videoId": null,
+      "debut": null,
+      "fin": null,
+      "statutVerification": "texte-sans-video-integrable",
+      "questionSecours": null,
+      "note": "aucune vidéo intégrable trouvée : question textuelle jouée à la place"
+    },
+    {
+      "id": "rm-1-02",
+      "manche": 1,
+      "categorie": "Blind test 1982-1989",
+      "annee": 1984,
+      "difficulte": "facile",
+      "type": "blindtest-titre",
+      "intitule": "Quel est le titre de ce tube de Téléphone ?",
+      "reponses": [
+        {
+          "id": "a",
+          "texte": "Cendrillon"
+        },
+        {
+          "id": "b",
+          "texte": "La bombe humaine"
+        },
+        {
+          "id": "c",
+          "texte": "Un autre monde"
+        },
+        {
+          "id": "d",
+          "texte": "Ça c'est vraiment toi"
+        }
+      ],
+      "bonne": "c",
+      "explication": "« Un autre monde » (1984), l'un des plus grands succès du groupe de Jean-Louis Aubert.",
+      "artiste": "Téléphone",
+      "titre": "Un autre monde",
+      "dureeReponse": 20,
+      "urlYoutube": "https://www.youtube.com/watch?v=VNemDFJqu9s",
+      "videoId": "VNemDFJqu9s",
+      "titreVideo": "Téléphone \"Un autre monde\" | Archive INA",
+      "chaine": "INA Chansons",
+      "dureeVideo": 275,
+      "debut": 45,
+      "fin": 60,
+      "sourceDebut": "defaut-45s",
+      "statutVerification": "integration-testee-plage-estimee",
+      "questionSecours": {
+        "intitule": "Quel groupe de rock français avait Jean-Louis Aubert pour chanteur ?",
+        "reponses": [
+          {
+            "id": "a",
+            "texte": "Indochine"
+          },
+          {
+            "id": "b",
+            "texte": "Téléphone"
+          },
+          {
+            "id": "c",
+            "texte": "Trust"
+          },
+          {
+            "id": "d",
+            "texte": "Noir Désir"
+          }
+        ],
+        "bonne": "b"
+      }
+    },
+    {
+      "id": "rm-1-03",
+      "manche": 1,
+      "categorie": "Blind test 1982-1989",
+      "annee": 1982,
+      "difficulte": "facile",
+      "type": "blindtest-artiste",
+      "intitule": "Quel artiste interprète ce titre ?",
+      "reponses": [
+        {
+          "id": "a",
+          "texte": "Gold"
+        },
+        {
+          "id": "b",
+          "texte": "Début de Soirée"
+        },
+        {
+          "id": "c",
+          "texte": "Indochine"
+        },
+        {
+          "id": "d",
+          "texte": "Images"
+        }
+      ],
+      "bonne": "c",
+      "explication": "« L'Aventurier » (1982) a lancé le groupe de Nicola Sirkis.",
+      "artiste": "Indochine",
+      "titre": "L'Aventurier",
+      "dureeReponse": 20,
+      "urlYoutube": "https://www.youtube.com/watch?v=VDe-i6l4-NU",
+      "videoId": "VDe-i6l4-NU",
+      "titreVideo": "Indochine - L'aventurier",
+      "chaine": "FrenchHype",
+      "dureeVideo": 234,
+      "debut": 45,
+      "fin": 60,
+      "sourceDebut": "defaut-45s",
+      "statutVerification": "integration-testee-plage-estimee",
+      "questionSecours": {
+        "intitule": "Quel groupe a pour chanteur Nicola Sirkis ?",
+        "reponses": [
+          {
+            "id": "a",
+            "texte": "Indochine"
+          },
+          {
+            "id": "b",
+            "texte": "Gold"
+          },
+          {
+            "id": "c",
+            "texte": "Téléphone"
+          },
+          {
+            "id": "d",
+            "texte": "Mano Negra"
+          }
+        ],
+        "bonne": "a"
+      }
+    },
+    {
+      "id": "rm-1-04",
+      "manche": 1,
+      "categorie": "Blind test 1982-1989",
+      "annee": 1985,
+      "difficulte": "moyen",
+      "type": "culture-secours",
+      "intitule": "Quel groupe français a chanté « Capitaine abandonné » en 1985 ?",
+      "reponses": [
+        {
+          "id": "a",
+          "texte": "Gold"
+        },
+        {
+          "id": "b",
+          "texte": "Images"
+        },
+        {
+          "id": "c",
+          "texte": "Début de Soirée"
+        },
+        {
+          "id": "d",
+          "texte": "Niagara"
+        }
+      ],
+      "bonne": "a",
+      "explication": "« Plus près des étoiles » (1985), de Gold.",
+      "artiste": "Gold",
+      "titre": "Plus près des étoiles",
+      "dureeReponse": 20,
+      "urlYoutube": null,
+      "videoId": null,
+      "debut": null,
+      "fin": null,
+      "statutVerification": "texte-sans-video-integrable",
+      "questionSecours": null,
+      "note": "aucune vidéo intégrable trouvée : question textuelle jouée à la place"
+    },
+    {
+      "id": "rm-1-05",
+      "manche": 1,
+      "categorie": "Blind test 1982-1989",
+      "annee": 1982,
+      "difficulte": "moyen",
+      "type": "culture-secours",
+      "intitule": "Quel chanteur est l'auteur de « Envole-moi » et de « Je marche seul » ?",
+      "reponses": [
+        {
+          "id": "a",
+          "texte": "Jean-Jacques Goldman"
+        },
+        {
+          "id": "b",
+          "texte": "Renaud"
+        },
+        {
+          "id": "c",
+          "texte": "Alain Souchon"
+        },
+        {
+          "id": "d",
+          "texte": "Michel Sardou"
+        }
+      ],
+      "bonne": "a",
+      "explication": "« Quand la musique est bonne » (1982), de Jean-Jacques Goldman.",
+      "artiste": "Jean-Jacques Goldman",
+      "titre": "Quand la musique est bonne",
+      "dureeReponse": 20,
+      "urlYoutube": null,
+      "videoId": null,
+      "debut": null,
+      "fin": null,
+      "statutVerification": "texte-sans-video-integrable",
+      "questionSecours": null,
+      "note": "aucune vidéo intégrable trouvée : question textuelle jouée à la place"
+    },
+    {
+      "id": "rm-1-06",
+      "manche": 1,
+      "categorie": "Blind test 1982-1989",
+      "annee": 1985,
+      "difficulte": "facile",
+      "type": "blindtest-titre",
+      "intitule": "Quel est le titre de ce tube du groupe norvégien a-ha ?",
+      "reponses": [
+        {
+          "id": "a",
+          "texte": "The Sun Always Shines on T.V."
+        },
+        {
+          "id": "b",
+          "texte": "Hunting High and Low"
+        },
+        {
+          "id": "c",
+          "texte": "Take On Me"
+        },
+        {
+          "id": "d",
+          "texte": "Cry Wolf"
+        }
+      ],
+      "bonne": "c",
+      "explication": "« Take On Me » (1985), célèbre pour son clip mêlant film et dessin.",
+      "artiste": "a-ha",
+      "titre": "Take On Me",
+      "dureeReponse": 20,
+      "urlYoutube": "https://www.youtube.com/watch?v=djV11Xbc914",
+      "videoId": "djV11Xbc914",
+      "titreVideo": "a-ha - Take On Me (Official Video) [4K]",
+      "chaine": "a-ha",
+      "dureeVideo": 244,
+      "debut": 45,
+      "fin": 60,
+      "sourceDebut": "defaut-45s",
+      "statutVerification": "integration-testee-plage-estimee",
+      "questionSecours": {
+        "intitule": "De quel pays vient le groupe a-ha ?",
+        "reponses": [
+          {
+            "id": "a",
+            "texte": "Suède"
+          },
+          {
+            "id": "b",
+            "texte": "Norvège"
+          },
+          {
+            "id": "c",
+            "texte": "Danemark"
+          },
+          {
+            "id": "d",
+            "texte": "Finlande"
+          }
+        ],
+        "bonne": "b"
+      }
+    },
+    {
+      "id": "rm-1-07",
+      "manche": 1,
+      "categorie": "Blind test 1982-1989",
+      "annee": 1986,
+      "difficulte": "facile",
+      "type": "culture-secours",
+      "intitule": "De quel pays vient le groupe de hard rock Europe ?",
+      "reponses": [
+        {
+          "id": "a",
+          "texte": "Suède"
+        },
+        {
+          "id": "b",
+          "texte": "Norvège"
+        },
+        {
+          "id": "c",
+          "texte": "Allemagne"
+        },
+        {
+          "id": "d",
+          "texte": "Royaume-Uni"
+        }
+      ],
+      "bonne": "a",
+      "explication": "« The Final Countdown » (1986), tube du groupe suédois Europe.",
+      "artiste": "Europe",
+      "titre": "The Final Countdown",
+      "dureeReponse": 20,
+      "urlYoutube": null,
+      "videoId": null,
+      "debut": null,
+      "fin": null,
+      "statutVerification": "texte-sans-video-integrable",
+      "questionSecours": null,
+      "note": "aucune vidéo intégrable trouvée : question textuelle jouée à la place"
+    },
+    {
+      "id": "rm-1-08",
+      "manche": 1,
+      "categorie": "Blind test 1982-1989",
+      "annee": 1986,
+      "difficulte": "moyen",
+      "type": "culture-secours",
+      "intitule": "Quelle chanteuse a interprété « Désenchantée » ?",
+      "reponses": [
+        {
+          "id": "a",
+          "texte": "Patricia Kaas"
+        },
+        {
+          "id": "b",
+          "texte": "Mylène Farmer"
+        },
+        {
+          "id": "c",
+          "texte": "Vanessa Paradis"
+        },
+        {
+          "id": "d",
+          "texte": "Sylvie Vartan"
+        }
+      ],
+      "bonne": "b",
+      "explication": "« Libertine » (1986), le clip-film qui a révélé Mylène Farmer.",
+      "artiste": "Mylène Farmer",
+      "titre": "Libertine",
+      "dureeReponse": 20,
+      "urlYoutube": null,
+      "videoId": null,
+      "debut": null,
+      "fin": null,
+      "statutVerification": "texte-sans-video-integrable",
+      "questionSecours": null,
+      "note": "aucune vidéo intégrable trouvée : question textuelle jouée à la place"
+    },
+    {
+      "id": "rm-1-09",
+      "manche": 1,
+      "categorie": "Blind test 1982-1989",
+      "annee": 1984,
+      "difficulte": "moyen",
+      "type": "blindtest-titre",
+      "intitule": "Quel est le titre de ce tube des Rita Mitsouko ?",
+      "reponses": [
+        {
+          "id": "a",
+          "texte": "Les Histoires d'A"
+        },
+        {
+          "id": "b",
+          "texte": "C'est comme ça"
+        },
+        {
+          "id": "c",
+          "texte": "Andy"
+        },
+        {
+          "id": "d",
+          "texte": "Marcia Baïla"
+        }
+      ],
+      "bonne": "d",
+      "explication": "« Marcia Baïla » (1984), hommage à la danseuse Marcia Moretto.",
+      "artiste": "Les Rita Mitsouko",
+      "titre": "Marcia Baïla",
+      "dureeReponse": 20,
+      "urlYoutube": "https://www.youtube.com/watch?v=1zWlnzFXcKY",
+      "videoId": "1zWlnzFXcKY",
+      "titreVideo": "Les Rita Mitsouko - Marcia Baïla (Clip Officiel)",
+      "chaine": "Les Rita Mitsouko",
+      "dureeVideo": 320,
+      "debut": 45,
+      "fin": 60,
+      "sourceDebut": "defaut-45s",
+      "statutVerification": "integration-testee-plage-estimee",
+      "questionSecours": {
+        "intitule": "Quel duo français est formé par Catherine Ringer et Fred Chichin ?",
+        "reponses": [
+          {
+            "id": "a",
+            "texte": "Les Rita Mitsouko"
+          },
+          {
+            "id": "b",
+            "texte": "Niagara"
+          },
+          {
+            "id": "c",
+            "texte": "Les Négresses Vertes"
+          },
+          {
+            "id": "d",
+            "texte": "Début de Soirée"
+          }
+        ],
+        "bonne": "a"
+      }
+    },
+    {
+      "id": "rm-1-10",
+      "manche": 1,
+      "categorie": "Blind test 1982-1989",
+      "annee": 1988,
+      "difficulte": "facile",
+      "type": "blindtest-artiste",
+      "intitule": "Quel artiste interprète ce titre ?",
+      "reponses": [
+        {
+          "id": "a",
+          "texte": "Gold"
+        },
+        {
+          "id": "b",
+          "texte": "Images"
+        },
+        {
+          "id": "c",
+          "texte": "Début de Soirée"
+        },
+        {
+          "id": "d",
+          "texte": "Peter et Sloane"
+        }
+      ],
+      "bonne": "c",
+      "explication": "« Nuit de folie » (1988), tube de Début de Soirée.",
+      "artiste": "Début de Soirée",
+      "titre": "Nuit de folie",
+      "dureeReponse": 20,
+      "urlYoutube": "https://www.youtube.com/watch?v=5RaxWDDo8As",
+      "videoId": "5RaxWDDo8As",
+      "titreVideo": "Début de soirée \"Nuit de folie\" | Archive INA",
+      "chaine": "INA Chansons",
+      "dureeVideo": 254,
+      "debut": 45,
+      "fin": 60,
+      "sourceDebut": "defaut-45s",
+      "statutVerification": "integration-testee-plage-estimee",
+      "questionSecours": {
+        "intitule": "Quel groupe français a connu le succès en 1988 avec « Nuit de folie » ?",
+        "reponses": [
+          {
+            "id": "a",
+            "texte": "Début de Soirée"
+          },
+          {
+            "id": "b",
+            "texte": "Gold"
+          },
+          {
+            "id": "c",
+            "texte": "Images"
+          },
+          {
+            "id": "d",
+            "texte": "Niagara"
+          }
+        ],
+        "bonne": "a"
+      }
+    },
+    {
+      "id": "rm-2-01",
+      "manche": 2,
+      "categorie": "Blind test 1990-1999",
+      "annee": 1991,
+      "difficulte": "facile",
+      "type": "culture-secours",
+      "intitule": "Quel groupe de Seattle avait Kurt Cobain pour chanteur ?",
+      "reponses": [
+        {
+          "id": "a",
+          "texte": "Nirvana"
+        },
+        {
+          "id": "b",
+          "texte": "Metallica"
+        },
+        {
+          "id": "c",
+          "texte": "Guns N' Roses"
+        },
+        {
+          "id": "d",
+          "texte": "Green Day"
+        }
+      ],
+      "bonne": "a",
+      "explication": "« Smells Like Teen Spirit » (1991), hymne du grunge.",
+      "artiste": "Nirvana",
+      "titre": "Smells Like Teen Spirit",
+      "dureeReponse": 20,
+      "urlYoutube": null,
+      "videoId": null,
+      "debut": null,
+      "fin": null,
+      "statutVerification": "texte-sans-video-integrable",
+      "questionSecours": null,
+      "note": "aucune vidéo intégrable trouvée : question textuelle jouée à la place"
+    },
+    {
+      "id": "rm-2-02",
+      "manche": 2,
+      "categorie": "Blind test 1990-1999",
+      "annee": 1996,
+      "difficulte": "facile",
+      "type": "culture-secours",
+      "intitule": "Quel groupe féminin britannique comptait Scary, Baby, Ginger, Sporty et Posh ?",
+      "reponses": [
+        {
+          "id": "a",
+          "texte": "Spice Girls"
+        },
+        {
+          "id": "b",
+          "texte": "All Saints"
+        },
+        {
+          "id": "c",
+          "texte": "Destiny's Child"
+        },
+        {
+          "id": "d",
+          "texte": "TLC"
+        }
+      ],
+      "bonne": "a",
+      "explication": "« Wannabe » (1996), le premier single des Spice Girls.",
+      "artiste": "Spice Girls",
+      "titre": "Wannabe",
+      "dureeReponse": 20,
+      "urlYoutube": null,
+      "videoId": null,
+      "debut": null,
+      "fin": null,
+      "statutVerification": "texte-sans-video-integrable",
+      "questionSecours": null,
+      "note": "aucune vidéo intégrable trouvée : question textuelle jouée à la place"
+    },
+    {
+      "id": "rm-2-03",
+      "manche": 2,
+      "categorie": "Blind test 1990-1999",
+      "annee": 1995,
+      "difficulte": "facile",
+      "type": "blindtest-titre",
+      "intitule": "Quel est le titre de ce tube d'Oasis ?",
+      "reponses": [
+        {
+          "id": "a",
+          "texte": "Don't Look Back in Anger"
+        },
+        {
+          "id": "b",
+          "texte": "Champagne Supernova"
+        },
+        {
+          "id": "c",
+          "texte": "Live Forever"
+        },
+        {
+          "id": "d",
+          "texte": "Wonderwall"
+        }
+      ],
+      "bonne": "d",
+      "explication": "« Wonderwall » (1995), extrait de l'album (What's the Story) Morning Glory?.",
+      "artiste": "Oasis",
+      "titre": "Wonderwall",
+      "dureeReponse": 20,
+      "urlYoutube": "https://www.youtube.com/watch?v=jBZUq-_e7SM",
+      "videoId": "jBZUq-_e7SM",
+      "titreVideo": "Oasis - Wonderwall (Best Ever Live Version) HQ",
+      "chaine": "OkayThen",
+      "dureeVideo": 288,
+      "debut": 45,
+      "fin": 60,
+      "sourceDebut": "defaut-45s",
+      "statutVerification": "integration-testee-plage-estimee",
+      "questionSecours": {
+        "intitule": "Quel groupe britannique est mené par les frères Noel et Liam Gallagher ?",
+        "reponses": [
+          {
+            "id": "a",
+            "texte": "Blur"
+          },
+          {
+            "id": "b",
+            "texte": "Pulp"
+          },
+          {
+            "id": "c",
+            "texte": "Oasis"
+          },
+          {
+            "id": "d",
+            "texte": "Suede"
+          }
+        ],
+        "bonne": "c"
+      }
+    },
+    {
+      "id": "rm-2-04",
+      "manche": 2,
+      "categorie": "Blind test 1990-1999",
+      "annee": 1991,
+      "difficulte": "moyen",
+      "type": "culture-secours",
+      "intitule": "Quelle chanteuse française a connu le succès avec « Désenchantée » en 1991 ?",
+      "reponses": [
+        {
+          "id": "a",
+          "texte": "Mylène Farmer"
+        },
+        {
+          "id": "b",
+          "texte": "Vanessa Paradis"
+        },
+        {
+          "id": "c",
+          "texte": "Patricia Kaas"
+        },
+        {
+          "id": "d",
+          "texte": "Lio"
+        }
+      ],
+      "bonne": "a",
+      "explication": "« Désenchantée » (1991), l'un des plus grands succès de Mylène Farmer.",
+      "artiste": "Mylène Farmer",
+      "titre": "Désenchantée",
+      "dureeReponse": 20,
+      "urlYoutube": null,
+      "videoId": null,
+      "debut": null,
+      "fin": null,
+      "statutVerification": "texte-sans-video-integrable",
+      "questionSecours": null,
+      "note": "aucune vidéo intégrable trouvée : question textuelle jouée à la place"
+    },
+    {
+      "id": "rm-2-05",
+      "manche": 2,
+      "categorie": "Blind test 1990-1999",
+      "annee": 1995,
+      "difficulte": "facile",
+      "type": "blindtest-artiste",
+      "intitule": "Quel artiste interprète ce titre ?",
+      "reponses": [
+        {
+          "id": "a",
+          "texte": "Céline Dion"
+        },
+        {
+          "id": "b",
+          "texte": "Lara Fabian"
+        },
+        {
+          "id": "c",
+          "texte": "Natasha St-Pier"
+        },
+        {
+          "id": "d",
+          "texte": "Isabelle Boulay"
+        }
+      ],
+      "bonne": "a",
+      "explication": "« Pour que tu m'aimes encore » (1995), écrit pour elle par Jean-Jacques Goldman.",
+      "artiste": "Céline Dion",
+      "titre": "Pour que tu m'aimes encore",
+      "dureeReponse": 20,
+      "urlYoutube": "https://www.youtube.com/watch?v=-E2g8Bekonc",
+      "videoId": "-E2g8Bekonc",
+      "titreVideo": "Céline Dion - Pour Que Tu M'aimes Encore",
+      "chaine": "FrenchHype",
+      "dureeVideo": 256,
+      "debut": 45,
+      "fin": 60,
+      "sourceDebut": "defaut-45s",
+      "statutVerification": "integration-testee-plage-estimee",
+      "questionSecours": {
+        "intitule": "Quelle chanteuse québécoise a chanté « My Heart Will Go On » pour le film Titanic ?",
+        "reponses": [
+          {
+            "id": "a",
+            "texte": "Whitney Houston"
+          },
+          {
+            "id": "b",
+            "texte": "Mariah Carey"
+          },
+          {
+            "id": "c",
+            "texte": "Céline Dion"
+          },
+          {
+            "id": "d",
+            "texte": "Shania Twain"
+          }
+        ],
+        "bonne": "c"
+      }
+    },
+    {
+      "id": "rm-2-06",
+      "manche": 2,
+      "categorie": "Blind test 1990-1999",
+      "annee": 1998,
+      "difficulte": "facile",
+      "type": "blindtest-titre",
+      "intitule": "Quel est le titre de ce tube de Lagaf' ?",
+      "reponses": [
+        {
+          "id": "a",
+          "texte": "La Macarena"
+        },
+        {
+          "id": "b",
+          "texte": "Aux Champs-Élysées"
+        },
+        {
+          "id": "c",
+          "texte": "Alexandrie Alexandra"
+        },
+        {
+          "id": "d",
+          "texte": "Bo le lavabo"
+        }
+      ],
+      "bonne": "d",
+      "explication": "« Bo le lavabo » (1998), un tube de l'été signé Lagaf'.",
+      "artiste": "Lagaf'",
+      "titre": "Bo le lavabo",
+      "dureeReponse": 20,
+      "urlYoutube": "https://www.youtube.com/watch?v=DZyuQnH4hqM",
+      "videoId": "DZyuQnH4hqM",
+      "titreVideo": "Vincent Lagaf BO LE LAVABO Clip Officiel",
+      "chaine": "VincentLagaf Officiel",
+      "dureeVideo": 229,
+      "debut": 45,
+      "fin": 60,
+      "sourceDebut": "defaut-45s",
+      "statutVerification": "integration-testee-plage-estimee",
+      "questionSecours": {
+        "intitule": "Quel humoriste a chanté « Bo le lavabo » en 1998 ?",
+        "reponses": [
+          {
+            "id": "a",
+            "texte": "Dave"
+          },
+          {
+            "id": "b",
+            "texte": "Patrick Sébastien"
+          },
+          {
+            "id": "c",
+            "texte": "Philippe Risoli"
+          },
+          {
+            "id": "d",
+            "texte": "Lagaf'"
+          }
+        ],
+        "bonne": "d"
+      }
+    },
+    {
+      "id": "rm-2-07",
+      "manche": 2,
+      "categorie": "Blind test 1990-1999",
+      "annee": 1998,
+      "difficulte": "facile",
+      "type": "blindtest-artiste",
+      "intitule": "Quel artiste interprète ce titre ?",
+      "reponses": [
+        {
+          "id": "a",
+          "texte": "Christina Aguilera"
+        },
+        {
+          "id": "b",
+          "texte": "Britney Spears"
+        },
+        {
+          "id": "c",
+          "texte": "Mandy Moore"
+        },
+        {
+          "id": "d",
+          "texte": "Jessica Simpson"
+        }
+      ],
+      "bonne": "b",
+      "explication": "« ...Baby One More Time » (1998), le premier single de Britney Spears.",
+      "artiste": "Britney Spears",
+      "titre": "...Baby One More Time",
+      "dureeReponse": 20,
+      "urlYoutube": "https://www.youtube.com/watch?v=zE-1ZMAJCBs",
+      "videoId": "zE-1ZMAJCBs",
+      "titreVideo": "Britney Spears - Live In Las Vegas DWAD - ...Baby One More Time [AI UPSCALED 4K 60 FPS]",
+      "chaine": "ComputerGeekProductions",
+      "dureeVideo": 370,
+      "debut": 45,
+      "fin": 60,
+      "sourceDebut": "defaut-45s",
+      "statutVerification": "integration-testee-plage-estimee",
+      "questionSecours": {
+        "intitule": "Quelle chanteuse américaine a lancé sa carrière avec « ...Baby One More Time » ?",
+        "reponses": [
+          {
+            "id": "a",
+            "texte": "Britney Spears"
+          },
+          {
+            "id": "b",
+            "texte": "Christina Aguilera"
+          },
+          {
+            "id": "c",
+            "texte": "Pink"
+          },
+          {
+            "id": "d",
+            "texte": "Avril Lavigne"
+          }
+        ],
+        "bonne": "a"
+      }
+    },
+    {
+      "id": "rm-2-08",
+      "manche": 2,
+      "categorie": "Blind test 1990-1999",
+      "annee": 1999,
+      "difficulte": "moyen",
+      "type": "culture-secours",
+      "intitule": "De quelle ville est originaire le groupe Zebda ?",
+      "reponses": [
+        {
+          "id": "a",
+          "texte": "Marseille"
+        },
+        {
+          "id": "b",
+          "texte": "Toulouse"
+        },
+        {
+          "id": "c",
+          "texte": "Lyon"
+        },
+        {
+          "id": "d",
+          "texte": "Bordeaux"
+        }
+      ],
+      "bonne": "b",
+      "explication": "« Tomber la chemise » (1999), le tube du groupe toulousain Zebda.",
+      "artiste": "Zebda",
+      "titre": "Tomber la chemise",
+      "dureeReponse": 20,
+      "urlYoutube": null,
+      "videoId": null,
+      "debut": null,
+      "fin": null,
+      "statutVerification": "texte-sans-video-integrable",
+      "questionSecours": null,
+      "note": "aucune vidéo intégrable trouvée : question textuelle jouée à la place"
+    },
+    {
+      "id": "rm-2-09",
+      "manche": 2,
+      "categorie": "Blind test 1990-1999",
+      "annee": 1999,
+      "difficulte": "facile",
+      "type": "blindtest-artiste",
+      "intitule": "Quel artiste interprète ce titre ?",
+      "reponses": [
+        {
+          "id": "a",
+          "texte": "*NSYNC"
+        },
+        {
+          "id": "b",
+          "texte": "Take That"
+        },
+        {
+          "id": "c",
+          "texte": "Backstreet Boys"
+        },
+        {
+          "id": "d",
+          "texte": "Boyzone"
+        }
+      ],
+      "bonne": "c",
+      "explication": "« I Want It That Way » (1999), le plus grand succès des Backstreet Boys.",
+      "artiste": "Backstreet Boys",
+      "titre": "I Want It That Way",
+      "dureeReponse": 20,
+      "urlYoutube": "https://www.youtube.com/watch?v=VVB6FI8QTFg",
+      "videoId": "VVB6FI8QTFg",
+      "titreVideo": "Backstreet Boys - I Want It That Way (2025 Version)",
+      "chaine": "Backstreet Boys",
+      "dureeVideo": 224,
+      "debut": 45,
+      "fin": 60,
+      "sourceDebut": "defaut-45s",
+      "statutVerification": "integration-testee-plage-estimee",
+      "questionSecours": {
+        "intitule": "Quel boys band américain a chanté « I Want It That Way » ?",
+        "reponses": [
+          {
+            "id": "a",
+            "texte": "Backstreet Boys"
+          },
+          {
+            "id": "b",
+            "texte": "Take That"
+          },
+          {
+            "id": "c",
+            "texte": "Westlife"
+          },
+          {
+            "id": "d",
+            "texte": "98 Degrees"
+          }
+        ],
+        "bonne": "a"
+      }
+    },
+    {
+      "id": "rm-2-10",
+      "manche": 2,
+      "categorie": "Blind test 1990-1999",
+      "annee": 1998,
+      "difficulte": "moyen",
+      "type": "blindtest-titre",
+      "intitule": "Quel est le titre de ce tube eurodance du groupe italien Eiffel 65 ?",
+      "reponses": [
+        {
+          "id": "a",
+          "texte": "Barbie Girl"
+        },
+        {
+          "id": "b",
+          "texte": "Believe"
+        },
+        {
+          "id": "c",
+          "texte": "Vamos a la playa"
+        },
+        {
+          "id": "d",
+          "texte": "Blue (Da Ba Dee)"
+        }
+      ],
+      "bonne": "d",
+      "explication": "« Blue (Da Ba Dee) » est sorti fin 1998 et a explosé en 1999.",
+      "artiste": "Eiffel 65",
+      "titre": "Blue (Da Ba Dee)",
+      "dureeReponse": 20,
+      "urlYoutube": "https://www.youtube.com/watch?v=68ugkg9RePc",
+      "videoId": "68ugkg9RePc",
+      "titreVideo": "Eiffel 65 - Blue (Da Ba Dee) [Gabry Ponte Ice Pop Mix] (Original Video with subtitles)",
+      "chaine": "Bliss Corporation",
+      "dureeVideo": 220,
+      "debut": 45,
+      "fin": 60,
+      "sourceDebut": "defaut-45s",
+      "statutVerification": "integration-testee-plage-estimee",
+      "questionSecours": {
+        "intitule": "Quel groupe italien d'eurodance a chanté « Blue (Da Ba Dee) » ?",
+        "reponses": [
+          {
+            "id": "a",
+            "texte": "Aqua"
+          },
+          {
+            "id": "b",
+            "texte": "Eiffel 65"
+          },
+          {
+            "id": "c",
+            "texte": "Vengaboys"
+          },
+          {
+            "id": "d",
+            "texte": "Scooter"
+          }
+        ],
+        "bonne": "b"
+      }
+    },
+    {
+      "id": "rm-3-01",
+      "manche": 3,
+      "categorie": "Blind test 2000-2010",
+      "annee": 2000,
+      "difficulte": "facile",
+      "type": "culture-secours",
+      "intitule": "Quel duo français est célèbre pour ses casques de robots ?",
+      "reponses": [
+        {
+          "id": "a",
+          "texte": "Daft Punk"
+        },
+        {
+          "id": "b",
+          "texte": "Justice"
+        },
+        {
+          "id": "c",
+          "texte": "Air"
+        },
+        {
+          "id": "d",
+          "texte": "Phoenix"
+        }
+      ],
+      "bonne": "a",
+      "explication": "« One More Time » (2000), le tube planétaire des Daft Punk.",
+      "artiste": "Daft Punk",
+      "titre": "One More Time",
+      "dureeReponse": 20,
+      "urlYoutube": null,
+      "videoId": null,
+      "debut": null,
+      "fin": null,
+      "statutVerification": "texte-sans-video-integrable",
+      "questionSecours": null,
+      "note": "aucune vidéo intégrable trouvée : question textuelle jouée à la place"
+    },
+    {
+      "id": "rm-3-02",
+      "manche": 3,
+      "categorie": "Blind test 2000-2010",
+      "annee": 2000,
+      "difficulte": "facile",
+      "type": "blindtest-titre",
+      "intitule": "Quel est le titre de ce tube d'Alizée ?",
+      "reponses": [
+        {
+          "id": "a",
+          "texte": "Gourmandises"
+        },
+        {
+          "id": "b",
+          "texte": "J'en ai marre !"
+        },
+        {
+          "id": "c",
+          "texte": "À contre-courant"
+        },
+        {
+          "id": "d",
+          "texte": "Moi... Lolita"
+        }
+      ],
+      "bonne": "d",
+      "explication": "« Moi... Lolita » (2000), écrit par Mylène Farmer et Laurent Boutonnat.",
+      "artiste": "Alizée",
+      "titre": "Moi... Lolita",
+      "dureeReponse": 20,
+      "urlYoutube": "https://www.youtube.com/watch?v=tfYHXJlbCS4",
+      "videoId": "tfYHXJlbCS4",
+      "titreVideo": "Alizée - Moi… Lolita (Live at Théâtre Femina, Bordeaux 18/09/2026)",
+      "chaine": "Ferris Durandochine",
+      "dureeVideo": 313,
+      "debut": 45,
+      "fin": 60,
+      "sourceDebut": "defaut-45s",
+      "statutVerification": "integration-testee-plage-estimee",
+      "questionSecours": {
+        "intitule": "Quelle jeune chanteuse a lancé sa carrière en 2000 avec « Moi... Lolita » ?",
+        "reponses": [
+          {
+            "id": "a",
+            "texte": "Lorie"
+          },
+          {
+            "id": "b",
+            "texte": "Alizée"
+          },
+          {
+            "id": "c",
+            "texte": "Priscilla"
+          },
+          {
+            "id": "d",
+            "texte": "Jenifer"
+          }
+        ],
+        "bonne": "b"
+      }
+    },
+    {
+      "id": "rm-3-03",
+      "manche": 3,
+      "categorie": "Blind test 2000-2010",
+      "annee": 2006,
+      "difficulte": "facile",
+      "type": "blindtest-titre",
+      "intitule": "Quel est le titre de ce tube de Shakira ?",
+      "reponses": [
+        {
+          "id": "a",
+          "texte": "Waka Waka"
+        },
+        {
+          "id": "b",
+          "texte": "Whenever, Wherever"
+        },
+        {
+          "id": "c",
+          "texte": "La Tortura"
+        },
+        {
+          "id": "d",
+          "texte": "Hips Don't Lie"
+        }
+      ],
+      "bonne": "d",
+      "explication": "« Hips Don't Lie » (2006), avec Wyclef Jean.",
+      "artiste": "Shakira",
+      "titre": "Hips Don't Lie",
+      "dureeReponse": 20,
+      "urlYoutube": "https://www.youtube.com/watch?v=2Ndra-1Pwug",
+      "videoId": "2Ndra-1Pwug",
+      "titreVideo": "Shakira & Wyclef Jean - Hips Don't Lie (Live from LMYNL World Tour)",
+      "chaine": "Shakira",
+      "dureeVideo": 296,
+      "debut": 45,
+      "fin": 60,
+      "sourceDebut": "defaut-45s",
+      "statutVerification": "integration-testee-plage-estimee",
+      "questionSecours": {
+        "intitule": "Quelle chanteuse colombienne a chanté « Waka Waka » pour la Coupe du monde 2010 ?",
+        "reponses": [
+          {
+            "id": "a",
+            "texte": "Shakira"
+          },
+          {
+            "id": "b",
+            "texte": "Jennifer Lopez"
+          },
+          {
+            "id": "c",
+            "texte": "Ricky Martin"
+          },
+          {
+            "id": "d",
+            "texte": "Rihanna"
+          }
+        ],
+        "bonne": "a"
+      }
+    },
+    {
+      "id": "rm-3-04",
+      "manche": 3,
+      "categorie": "Blind test 2000-2010",
+      "annee": 2007,
+      "difficulte": "facile",
+      "type": "culture-secours",
+      "intitule": "Quelle chanteuse originaire de la Barbade a sorti « Umbrella » en 2007 ?",
+      "reponses": [
+        {
+          "id": "a",
+          "texte": "Beyoncé"
+        },
+        {
+          "id": "b",
+          "texte": "Rihanna"
+        },
+        {
+          "id": "c",
+          "texte": "Ciara"
+        },
+        {
+          "id": "d",
+          "texte": "Nelly Furtado"
+        }
+      ],
+      "bonne": "b",
+      "explication": "« Umbrella » (2007), avec Jay-Z.",
+      "artiste": "Rihanna",
+      "titre": "Umbrella",
+      "dureeReponse": 20,
+      "urlYoutube": null,
+      "videoId": null,
+      "debut": null,
+      "fin": null,
+      "statutVerification": "texte-sans-video-integrable",
+      "questionSecours": null,
+      "note": "aucune vidéo intégrable trouvée : question textuelle jouée à la place"
+    },
+    {
+      "id": "rm-3-05",
+      "manche": 3,
+      "categorie": "Blind test 2000-2010",
+      "annee": 2009,
+      "difficulte": "facile",
+      "type": "culture-secours",
+      "intitule": "Quel groupe américain mené par will.i.am a chanté « I Gotta Feeling » ?",
+      "reponses": [
+        {
+          "id": "a",
+          "texte": "Black Eyed Peas"
+        },
+        {
+          "id": "b",
+          "texte": "Maroon 5"
+        },
+        {
+          "id": "c",
+          "texte": "Linkin Park"
+        },
+        {
+          "id": "d",
+          "texte": "Fall Out Boy"
+        }
+      ],
+      "bonne": "a",
+      "explication": "« I Gotta Feeling » (2009), le tube de la bande de will.i.am.",
+      "artiste": "Black Eyed Peas",
+      "titre": "I Gotta Feeling",
+      "dureeReponse": 20,
+      "urlYoutube": null,
+      "videoId": null,
+      "debut": null,
+      "fin": null,
+      "statutVerification": "texte-sans-video-integrable",
+      "questionSecours": null,
+      "note": "aucune vidéo intégrable trouvée : question textuelle jouée à la place"
+    },
+    {
+      "id": "rm-3-06",
+      "manche": 3,
+      "categorie": "Blind test 2000-2010",
+      "annee": 2008,
+      "difficulte": "facile",
+      "type": "blindtest-artiste",
+      "intitule": "Quel artiste interprète ce titre ?",
+      "reponses": [
+        {
+          "id": "a",
+          "texte": "Katy Perry"
+        },
+        {
+          "id": "b",
+          "texte": "Pink"
+        },
+        {
+          "id": "c",
+          "texte": "Kesha"
+        },
+        {
+          "id": "d",
+          "texte": "Lady Gaga"
+        }
+      ],
+      "bonne": "d",
+      "explication": "« Poker Face » (2008), l'un des premiers grands succès de Lady Gaga.",
+      "artiste": "Lady Gaga",
+      "titre": "Poker Face",
+      "dureeReponse": 20,
+      "urlYoutube": "https://www.youtube.com/watch?v=o_fHjgjvT1Q",
+      "videoId": "o_fHjgjvT1Q",
+      "titreVideo": "Lady Gaga - Poker Face (Live from The Mayhem Ball 2025, Berlin, Germany)",
+      "chaine": "The Sedighis Concerts",
+      "dureeVideo": 199,
+      "debut": 45,
+      "fin": 60,
+      "sourceDebut": "defaut-45s",
+      "statutVerification": "integration-testee-plage-estimee",
+      "questionSecours": {
+        "intitule": "Quelle chanteuse a connu le succès mondial en 2008 avec « Poker Face » ?",
+        "reponses": [
+          {
+            "id": "a",
+            "texte": "Lady Gaga"
+          },
+          {
+            "id": "b",
+            "texte": "Katy Perry"
+          },
+          {
+            "id": "c",
+            "texte": "Madonna"
+          },
+          {
+            "id": "d",
+            "texte": "Britney Spears"
+          }
+        ],
+        "bonne": "a"
+      }
+    },
+    {
+      "id": "rm-3-07",
+      "manche": 3,
+      "categorie": "Blind test 2000-2010",
+      "annee": 2007,
+      "difficulte": "moyen",
+      "type": "blindtest-artiste",
+      "intitule": "Quel artiste interprète ce titre ?",
+      "reponses": [
+        {
+          "id": "a",
+          "texte": "James Blunt"
+        },
+        {
+          "id": "b",
+          "texte": "Mika"
+        },
+        {
+          "id": "c",
+          "texte": "Jamie Cullum"
+        },
+        {
+          "id": "d",
+          "texte": "Pete Doherty"
+        }
+      ],
+      "bonne": "b",
+      "explication": "« Grace Kelly » (2007), tube pop de Mika.",
+      "artiste": "Mika",
+      "titre": "Grace Kelly",
+      "dureeReponse": 20,
+      "urlYoutube": "https://www.youtube.com/watch?v=ecB8n37QN4g",
+      "videoId": "ecB8n37QN4g",
+      "titreVideo": "MIKA - Grace Kelly ft. BBC Concert Orchestra | Radio 2 Piano Room",
+      "chaine": "BBC Music and BBC Radio 2",
+      "dureeVideo": 213,
+      "debut": 45,
+      "fin": 60,
+      "sourceDebut": "defaut-45s",
+      "statutVerification": "integration-testee-plage-estimee",
+      "questionSecours": {
+        "intitule": "Quel chanteur britannique a sorti « Grace Kelly » en 2007 ?",
+        "reponses": [
+          {
+            "id": "a",
+            "texte": "Mika"
+          },
+          {
+            "id": "b",
+            "texte": "James Blunt"
+          },
+          {
+            "id": "c",
+            "texte": "Robbie Williams"
+          },
+          {
+            "id": "d",
+            "texte": "Jamiroquai"
+          }
+        ],
+        "bonne": "a"
+      }
+    },
+    {
+      "id": "rm-3-08",
+      "manche": 3,
+      "categorie": "Blind test 2000-2010",
+      "annee": 2010,
+      "difficulte": "facile",
+      "type": "culture-secours",
+      "intitule": "De quel pays vient le chanteur Stromae ?",
+      "reponses": [
+        {
+          "id": "a",
+          "texte": "Suisse"
+        },
+        {
+          "id": "b",
+          "texte": "Belgique"
+        },
+        {
+          "id": "c",
+          "texte": "Canada"
+        },
+        {
+          "id": "d",
+          "texte": "Luxembourg"
+        }
+      ],
+      "bonne": "b",
+      "explication": "« Alors on danse » (2009-2010), le tube du chanteur belge Stromae.",
+      "artiste": "Stromae",
+      "titre": "Alors on danse",
+      "dureeReponse": 20,
+      "urlYoutube": null,
+      "videoId": null,
+      "debut": null,
+      "fin": null,
+      "statutVerification": "texte-sans-video-integrable",
+      "questionSecours": null,
+      "note": "aucune vidéo intégrable trouvée : question textuelle jouée à la place"
+    },
+    {
+      "id": "rm-3-09",
+      "manche": 3,
+      "categorie": "Blind test 2000-2010",
+      "annee": 2003,
+      "difficulte": "facile",
+      "type": "blindtest-titre",
+      "intitule": "Quel est le titre de ce tube de Beyoncé ?",
+      "reponses": [
+        {
+          "id": "a",
+          "texte": "Single Ladies"
+        },
+        {
+          "id": "b",
+          "texte": "Halo"
+        },
+        {
+          "id": "c",
+          "texte": "Irreplaceable"
+        },
+        {
+          "id": "d",
+          "texte": "Crazy in Love"
+        }
+      ],
+      "bonne": "d",
+      "explication": "« Crazy in Love » (2003), avec Jay-Z.",
+      "artiste": "Beyoncé",
+      "titre": "Crazy in Love",
+      "dureeReponse": 20,
+      "urlYoutube": "https://www.youtube.com/watch?v=JCddJ4msdb4",
+      "videoId": "JCddJ4msdb4",
+      "titreVideo": "Beyoncé - Crazy In Love (Glastonbury 2011)",
+      "chaine": "BBC Music",
+      "dureeVideo": 332,
+      "debut": 45,
+      "fin": 60,
+      "sourceDebut": "defaut-45s",
+      "statutVerification": "integration-testee-plage-estimee",
+      "questionSecours": {
+        "intitule": "Quelle chanteuse a sorti « Crazy in Love » en 2003 avec Jay-Z ?",
+        "reponses": [
+          {
+            "id": "a",
+            "texte": "Alicia Keys"
+          },
+          {
+            "id": "b",
+            "texte": "Beyoncé"
+          },
+          {
+            "id": "c",
+            "texte": "Mary J. Blige"
+          },
+          {
+            "id": "d",
+            "texte": "Ashanti"
+          }
+        ],
+        "bonne": "b"
+      }
+    },
+    {
+      "id": "rm-3-10",
+      "manche": 3,
+      "categorie": "Blind test 2000-2010",
+      "annee": 2003,
+      "difficulte": "moyen",
+      "type": "blindtest-artiste",
+      "intitule": "Quel artiste interprète ce titre ?",
+      "reponses": [
+        {
+          "id": "a",
+          "texte": "Matmatah"
+        },
+        {
+          "id": "b",
+          "texte": "Superbus"
+        },
+        {
+          "id": "c",
+          "texte": "Kyo"
+        },
+        {
+          "id": "d",
+          "texte": "Mickey 3D"
+        }
+      ],
+      "bonne": "c",
+      "explication": "« Le Chemin » (2003), le plus grand succès du groupe Kyo.",
+      "artiste": "Kyo",
+      "titre": "Le Chemin",
+      "dureeReponse": 20,
+      "urlYoutube": "https://www.youtube.com/watch?v=ZgSHnszghxw",
+      "videoId": "ZgSHnszghxw",
+      "titreVideo": "Kyo - Le chemin- Live",
+      "chaine": "Séquence",
+      "dureeVideo": 215,
+      "debut": 45,
+      "fin": 60,
+      "sourceDebut": "defaut-45s",
+      "statutVerification": "integration-testee-plage-estimee",
+      "questionSecours": {
+        "intitule": "Quel groupe français de pop rock a chanté « Le Chemin » en 2003 ?",
+        "reponses": [
+          {
+            "id": "a",
+            "texte": "Kyo"
+          },
+          {
+            "id": "b",
+            "texte": "Superbus"
+          },
+          {
+            "id": "c",
+            "texte": "Aaron"
+          },
+          {
+            "id": "d",
+            "texte": "Bénabar"
+          }
+        ],
+        "bonne": "a"
+      }
+    },
+    {
+      "id": "rm-4-01",
+      "manche": 4,
+      "categorie": "Génériques de séries",
+      "annee": 1994,
+      "difficulte": "facile",
+      "type": "generique-serie",
+      "intitule": "De quelle série est tiré ce générique ?",
+      "reponses": [
+        {
+          "id": "a",
+          "texte": "Friends"
+        },
+        {
+          "id": "b",
+          "texte": "How I Met Your Mother"
+        },
+        {
+          "id": "c",
+          "texte": "Seinfeld"
+        },
+        {
+          "id": "d",
+          "texte": "Dawson"
+        }
+      ],
+      "bonne": "a",
+      "explication": "« I'll Be There for You » des Rembrandts ouvre Friends.",
+      "artiste": "Friends",
+      "titre": "Friends",
+      "dureeReponse": 20,
+      "urlYoutube": "https://www.youtube.com/watch?v=d8IcmtNolXI",
+      "videoId": "d8IcmtNolXI",
+      "titreVideo": "\"Generique\" Friends",
+      "chaine": "TvRealiterBuzz",
+      "dureeVideo": 44,
+      "debut": 0,
+      "fin": 14,
+      "sourceDebut": "debut-du-generique",
+      "statutVerification": "integration-testee-plage-estimee",
+      "questionSecours": {
+        "intitule": "Dans quelle série six amis new-yorkais se retrouvent-ils au café Central Perk ?",
+        "reponses": [
+          {
+            "id": "a",
+            "texte": "Friends"
+          },
+          {
+            "id": "b",
+            "texte": "Seinfeld"
+          },
+          {
+            "id": "c",
+            "texte": "Les Colocs"
+          },
+          {
+            "id": "d",
+            "texte": "How I Met Your Mother"
+          }
+        ],
+        "bonne": "a"
+      }
+    },
+    {
+      "id": "rm-4-02",
+      "manche": 4,
+      "categorie": "Génériques de séries",
+      "annee": 1978,
+      "difficulte": "facile",
+      "type": "generique-serie",
+      "intitule": "De quelle série est tiré ce générique ?",
+      "reponses": [
+        {
+          "id": "a",
+          "texte": "Dynastie"
+        },
+        {
+          "id": "b",
+          "texte": "Santa Barbara"
+        },
+        {
+          "id": "c",
+          "texte": "Dallas"
+        },
+        {
+          "id": "d",
+          "texte": "Côte Ouest"
+        }
+      ],
+      "bonne": "c",
+      "explication": "Le générique de Dallas, avec la famille Ewing et son ranch de Southfork.",
+      "artiste": "Dallas",
+      "titre": "Dallas",
+      "dureeReponse": 20,
+      "urlYoutube": "https://www.youtube.com/watch?v=35xM48FAW3w",
+      "videoId": "35xM48FAW3w",
+      "titreVideo": "Culte : Dallas le vrai générique en Français | Archive INA",
+      "chaine": "INA Culte",
+      "dureeVideo": 179,
+      "debut": 0,
+      "fin": 14,
+      "sourceDebut": "debut-du-generique",
+      "statutVerification": "integration-testee-plage-estimee",
+      "questionSecours": {
+        "intitule": "Dans quelle série suit-on la famille Ewing et le ranch de Southfork ?",
+        "reponses": [
+          {
+            "id": "a",
+            "texte": "Dynastie"
+          },
+          {
+            "id": "b",
+            "texte": "Dallas"
+          },
+          {
+            "id": "c",
+            "texte": "Santa Barbara"
+          },
+          {
+            "id": "d",
+            "texte": "Falcon Crest"
+          }
+        ],
+        "bonne": "b"
+      }
+    },
+    {
+      "id": "rm-4-03",
+      "manche": 4,
+      "categorie": "Génériques de séries",
+      "annee": 1980,
+      "difficulte": "facile",
+      "type": "generique-serie",
+      "intitule": "De quelle série est tiré ce générique ?",
+      "reponses": [
+        {
+          "id": "a",
+          "texte": "Miami Vice"
+        },
+        {
+          "id": "b",
+          "texte": "Magnum"
+        },
+        {
+          "id": "c",
+          "texte": "Hawaï police d'État"
+        },
+        {
+          "id": "d",
+          "texte": "MacGyver"
+        }
+      ],
+      "bonne": "b",
+      "explication": "Magnum : un détective privé à Hawaï, avec Higgins et sa Ferrari.",
+      "artiste": "Magnum",
+      "titre": "Magnum",
+      "dureeReponse": 20,
+      "urlYoutube": "https://www.youtube.com/watch?v=xIaXl7SqkBw",
+      "videoId": "xIaXl7SqkBw",
+      "titreVideo": "Magnum, P.I. - Opening Theme",
+      "chaine": "Madman Films",
+      "dureeVideo": 65,
+      "debut": 0,
+      "fin": 14,
+      "sourceDebut": "debut-du-generique",
+      "statutVerification": "integration-testee-plage-estimee",
+      "questionSecours": {
+        "intitule": "Quelle série met en scène un détective privé à Hawaï, en chemise à fleurs, avec Higgins et une Ferrari ?",
+        "reponses": [
+          {
+            "id": "a",
+            "texte": "Starsky et Hutch"
+          },
+          {
+            "id": "b",
+            "texte": "Magnum"
+          },
+          {
+            "id": "c",
+            "texte": "Miami Vice"
+          },
+          {
+            "id": "d",
+            "texte": "Columbo"
+          }
+        ],
+        "bonne": "b"
+      }
+    },
+    {
+      "id": "rm-4-04",
+      "manche": 4,
+      "categorie": "Génériques de séries",
+      "annee": 1982,
+      "difficulte": "facile",
+      "type": "generique-serie",
+      "intitule": "De quelle série est tiré ce générique ?",
+      "reponses": [
+        {
+          "id": "a",
+          "texte": "L'Agence tous risques"
+        },
+        {
+          "id": "b",
+          "texte": "Supercopter"
+        },
+        {
+          "id": "c",
+          "texte": "Les Têtes brûlées"
+        },
+        {
+          "id": "d",
+          "texte": "K2000"
+        }
+      ],
+      "bonne": "d",
+      "explication": "K2000 : Michael Knight et sa voiture parlante KITT.",
+      "artiste": "K2000",
+      "titre": "K2000",
+      "dureeReponse": 20,
+      "urlYoutube": "https://www.youtube.com/watch?v=jNQKHzXP14Y",
+      "videoId": "jNQKHzXP14Y",
+      "titreVideo": "K2000 Saison 2   Generique",
+      "chaine": "Génération Générique",
+      "dureeVideo": 74,
+      "debut": 0,
+      "fin": 14,
+      "sourceDebut": "debut-du-generique",
+      "statutVerification": "integration-testee-plage-estimee",
+      "questionSecours": {
+        "intitule": "Dans quelle série une voiture noire parlante, KITT, aide Michael Knight ?",
+        "reponses": [
+          {
+            "id": "a",
+            "texte": "K2000"
+          },
+          {
+            "id": "b",
+            "texte": "Supercopter"
+          },
+          {
+            "id": "c",
+            "texte": "Mac Gyver"
+          },
+          {
+            "id": "d",
+            "texte": "Tonnerre mécanique"
+          }
+        ],
+        "bonne": "a"
+      }
+    },
+    {
+      "id": "rm-4-05",
+      "manche": 4,
+      "categorie": "Génériques de séries",
+      "annee": 1983,
+      "difficulte": "facile",
+      "type": "generique-serie",
+      "intitule": "De quelle série est tiré ce générique ?",
+      "reponses": [
+        {
+          "id": "a",
+          "texte": "Rick Hunter"
+        },
+        {
+          "id": "b",
+          "texte": "MacGyver"
+        },
+        {
+          "id": "c",
+          "texte": "L'Agence tous risques"
+        },
+        {
+          "id": "d",
+          "texte": "Les Rues de San Francisco"
+        }
+      ],
+      "bonne": "c",
+      "explication": "L'Agence tous risques : Hannibal, Futé, Barracuda et Looping.",
+      "artiste": "L'Agence tous risques",
+      "titre": "L'Agence tous risques",
+      "dureeReponse": 20,
+      "urlYoutube": "https://www.youtube.com/watch?v=_-tUoCjOjk4",
+      "videoId": "_-tUoCjOjk4",
+      "titreVideo": "Générique de l'Agence tous risque",
+      "chaine": "Mikeface7",
+      "dureeVideo": 93,
+      "debut": 0,
+      "fin": 14,
+      "sourceDebut": "debut-du-generique",
+      "statutVerification": "integration-testee-plage-estimee",
+      "questionSecours": {
+        "intitule": "Dans quelle série Hannibal, Futé, Barracuda et Looping forment-ils une équipe de mercenaires ?",
+        "reponses": [
+          {
+            "id": "a",
+            "texte": "L'Agence tous risques"
+          },
+          {
+            "id": "b",
+            "texte": "Les Têtes brûlées"
+          },
+          {
+            "id": "c",
+            "texte": "Rick Hunter"
+          },
+          {
+            "id": "d",
+            "texte": "Supercopter"
+          }
+        ],
+        "bonne": "a"
+      }
+    },
+    {
+      "id": "rm-4-06",
+      "manche": 4,
+      "categorie": "Génériques de séries",
+      "annee": 1990,
+      "difficulte": "facile",
+      "type": "generique-serie",
+      "intitule": "De quelle série est tiré ce générique ?",
+      "reponses": [
+        {
+          "id": "a",
+          "texte": "Sauvés par le gong"
+        },
+        {
+          "id": "b",
+          "texte": "La Fête à la maison"
+        },
+        {
+          "id": "c",
+          "texte": "Madame est servie"
+        },
+        {
+          "id": "d",
+          "texte": "Le Prince de Bel-Air"
+        }
+      ],
+      "bonne": "d",
+      "explication": "« Le Prince de Bel-Air » (1990), avec Will Smith.",
+      "artiste": "Le Prince de Bel-Air",
+      "titre": "Le Prince de Bel-Air",
+      "dureeReponse": 20,
+      "urlYoutube": "https://www.youtube.com/watch?v=d59B_7Vunck",
+      "videoId": "d59B_7Vunck",
+      "titreVideo": "Le Prince de Bel-Air : Générique version longue",
+      "chaine": "BET Officiel",
+      "dureeVideo": 112,
+      "debut": 0,
+      "fin": 14,
+      "sourceDebut": "debut-du-generique",
+      "statutVerification": "integration-testee-plage-estimee",
+      "questionSecours": {
+        "intitule": "Dans quelle série Will Smith quitte-t-il Philadelphie pour vivre chez son oncle, à Bel-Air ?",
+        "reponses": [
+          {
+            "id": "a",
+            "texte": "Le Prince de Bel-Air"
+          },
+          {
+            "id": "b",
+            "texte": "La Fête à la maison"
+          },
+          {
+            "id": "c",
+            "texte": "Sauvés par le gong"
+          },
+          {
+            "id": "d",
+            "texte": "Un toit pour trois"
+          }
+        ],
+        "bonne": "a"
+      }
+    },
+    {
+      "id": "rm-4-07",
+      "manche": 4,
+      "categorie": "Génériques de séries",
+      "annee": 1989,
+      "difficulte": "facile",
+      "type": "generique-serie",
+      "intitule": "De quelle série est tiré ce générique ?",
+      "reponses": [
+        {
+          "id": "a",
+          "texte": "Les Dessous de Palm Beach"
+        },
+        {
+          "id": "b",
+          "texte": "Beverly Hills 90210"
+        },
+        {
+          "id": "c",
+          "texte": "Melrose Place"
+        },
+        {
+          "id": "d",
+          "texte": "Alerte à Malibu"
+        }
+      ],
+      "bonne": "d",
+      "explication": "Alerte à Malibu : des sauveteurs en maillot rouge sur les plages de Californie.",
+      "artiste": "Alerte à Malibu",
+      "titre": "Alerte à Malibu",
+      "dureeReponse": 20,
+      "urlYoutube": "https://www.youtube.com/watch?v=NkixXpLinMw",
+      "videoId": "NkixXpLinMw",
+      "titreVideo": "Alerte à Malibu - Saison 9 - Générique de fin",
+      "chaine": "Malick Laboissiere",
+      "dureeVideo": 78,
+      "debut": 0,
+      "fin": 14,
+      "sourceDebut": "debut-du-generique",
+      "statutVerification": "integration-testee-plage-estimee",
+      "questionSecours": {
+        "intitule": "Quelle série suit des maîtres nageurs sauveteurs en maillot rouge sur les plages de Californie ?",
+        "reponses": [
+          {
+            "id": "a",
+            "texte": "Alerte à Malibu"
+          },
+          {
+            "id": "b",
+            "texte": "Melrose Place"
+          },
+          {
+            "id": "c",
+            "texte": "Les Dessous de Palm Beach"
+          },
+          {
+            "id": "d",
+            "texte": "Hartley, cœurs à vif"
+          }
+        ],
+        "bonne": "a"
+      }
+    },
+    {
+      "id": "rm-4-08",
+      "manche": 4,
+      "categorie": "Génériques de séries",
+      "annee": 1993,
+      "difficulte": "facile",
+      "type": "generique-serie",
+      "intitule": "De quelle série est tiré ce générique ?",
+      "reponses": [
+        {
+          "id": "a",
+          "texte": "Code Quantum"
+        },
+        {
+          "id": "b",
+          "texte": "Star Trek"
+        },
+        {
+          "id": "c",
+          "texte": "X-Files"
+        },
+        {
+          "id": "d",
+          "texte": "Twin Peaks"
+        }
+      ],
+      "bonne": "c",
+      "explication": "X-Files : Mulder et Scully enquêtent sur des phénomènes paranormaux.",
+      "artiste": "X-Files",
+      "titre": "X-Files",
+      "dureeReponse": 20,
+      "urlYoutube": "https://www.youtube.com/watch?v=OHuuZfVvbIg",
+      "videoId": "OHuuZfVvbIg",
+      "titreVideo": "The X-Files Opening Credits",
+      "chaine": "Simon Arons",
+      "dureeVideo": 47,
+      "debut": 0,
+      "fin": 14,
+      "sourceDebut": "debut-du-generique",
+      "statutVerification": "integration-testee-plage-estimee",
+      "questionSecours": {
+        "intitule": "Dans quelle série Mulder et Scully enquêtent-ils sur des phénomènes paranormaux ?",
+        "reponses": [
+          {
+            "id": "a",
+            "texte": "Twin Peaks"
+          },
+          {
+            "id": "b",
+            "texte": "X-Files"
+          },
+          {
+            "id": "c",
+            "texte": "Code Quantum"
+          },
+          {
+            "id": "d",
+            "texte": "Stargate SG-1"
+          }
+        ],
+        "bonne": "b"
+      }
+    },
+    {
+      "id": "rm-4-09",
+      "manche": 4,
+      "categorie": "Génériques de séries",
+      "annee": 1992,
+      "difficulte": "facile",
+      "type": "generique-serie",
+      "intitule": "De quelle série est tiré ce générique ?",
+      "reponses": [
+        {
+          "id": "a",
+          "texte": "Premiers baisers"
+        },
+        {
+          "id": "b",
+          "texte": "Salut les Musclés"
+        },
+        {
+          "id": "c",
+          "texte": "Les Filles d'à côté"
+        },
+        {
+          "id": "d",
+          "texte": "Hélène et les garçons"
+        }
+      ],
+      "bonne": "d",
+      "explication": "Hélène et les garçons (1992), la série phare d'AB Productions.",
+      "artiste": "Hélène et les garçons",
+      "titre": "Hélène et les garçons",
+      "dureeReponse": 20,
+      "urlYoutube": "https://www.youtube.com/watch?v=uEobMNGI2pU",
+      "videoId": "uEobMNGI2pU",
+      "titreVideo": "Hélène et les garçons : Générique TV officiel",
+      "chaine": "Génération Sitcoms",
+      "dureeVideo": 65,
+      "debut": 0,
+      "fin": 14,
+      "sourceDebut": "debut-du-generique",
+      "statutVerification": "integration-testee-plage-estimee",
+      "questionSecours": {
+        "intitule": "Quelle série d'AB Productions suit les amours de la jeune Hélène et de ses amis ?",
+        "reponses": [
+          {
+            "id": "a",
+            "texte": "Hélène et les garçons"
+          },
+          {
+            "id": "b",
+            "texte": "Premiers baisers"
+          },
+          {
+            "id": "c",
+            "texte": "Salut les Musclés"
+          },
+          {
+            "id": "d",
+            "texte": "Les Filles d'à côté"
+          }
+        ],
+        "bonne": "a"
+      }
+    },
+    {
+      "id": "rm-4-10",
+      "manche": 4,
+      "categorie": "Génériques de séries",
+      "annee": 1980,
+      "difficulte": "moyen",
+      "type": "generique-serie",
+      "intitule": "De quelle série est tiré ce générique ?",
+      "reponses": [
+        {
+          "id": "a",
+          "texte": "Santa Barbara"
+        },
+        {
+          "id": "b",
+          "texte": "Amour, Gloire et Beauté"
+        },
+        {
+          "id": "c",
+          "texte": "Dallas"
+        },
+        {
+          "id": "d",
+          "texte": "Les Feux de l'amour"
+        }
+      ],
+      "bonne": "d",
+      "explication": "Les Feux de l'amour : les familles Newman et Abbott à Genoa City.",
+      "artiste": "Les Feux de l'amour",
+      "titre": "Les Feux de l'amour",
+      "dureeReponse": 20,
+      "urlYoutube": "https://www.youtube.com/watch?v=qRG6dOYN9sA",
+      "videoId": "qRG6dOYN9sA",
+      "titreVideo": "Les Feux De L'Amour générique 2008-2012",
+      "chaine": "RDLfinal",
+      "dureeVideo": 32,
+      "debut": 0,
+      "fin": 14,
+      "sourceDebut": "debut-du-generique",
+      "statutVerification": "integration-testee-plage-estimee",
+      "questionSecours": {
+        "intitule": "Quel feuilleton américain suit les familles Newman et Abbott à Genoa City ?",
+        "reponses": [
+          {
+            "id": "a",
+            "texte": "Santa Barbara"
+          },
+          {
+            "id": "b",
+            "texte": "Les Feux de l'amour"
+          },
+          {
+            "id": "c",
+            "texte": "Amour, Gloire et Beauté"
+          },
+          {
+            "id": "d",
+            "texte": "Dynastie"
+          }
+        ],
+        "bonne": "b"
+      }
+    },
+    {
+      "id": "rm-5-01",
+      "manche": 5,
+      "categorie": "Génériques de dessins animés et d'émissions",
+      "annee": 1989,
+      "difficulte": "facile",
+      "type": "generique-dessin-anime",
+      "intitule": "De quel dessin animé est tiré ce générique ?",
+      "reponses": [
+        {
+          "id": "a",
+          "texte": "Dragon Ball Z"
+        },
+        {
+          "id": "b",
+          "texte": "Naruto"
+        },
+        {
+          "id": "c",
+          "texte": "Les Chevaliers du Zodiaque"
+        },
+        {
+          "id": "d",
+          "texte": "One Piece"
+        }
+      ],
+      "bonne": "a",
+      "explication": "Dragon Ball Z : Sangoku et ses amis, avec les boules de cristal.",
+      "artiste": "Dragon Ball Z",
+      "titre": "Dragon Ball Z",
+      "dureeReponse": 20,
+      "urlYoutube": "https://www.youtube.com/watch?v=KUBnnrvTC2o",
+      "videoId": "KUBnnrvTC2o",
+      "titreVideo": "Dragon Ball Z : le générique d'Ariane (Clip officiel)",
+      "chaine": "Génération Club Do",
+      "dureeVideo": 208,
+      "debut": 0,
+      "fin": 14,
+      "sourceDebut": "debut-du-generique",
+      "statutVerification": "integration-testee-plage-estimee",
+      "questionSecours": {
+        "intitule": "Dans quel dessin animé Sangoku cherche-t-il les boules de cristal ?",
+        "reponses": [
+          {
+            "id": "a",
+            "texte": "Dragon Ball"
+          },
+          {
+            "id": "b",
+            "texte": "Naruto"
+          },
+          {
+            "id": "c",
+            "texte": "Bleach"
+          },
+          {
+            "id": "d",
+            "texte": "One Piece"
+          }
+        ],
+        "bonne": "a"
+      }
+    },
+    {
+      "id": "rm-5-02",
+      "manche": 5,
+      "categorie": "Génériques de dessins animés et d'émissions",
+      "annee": 1988,
+      "difficulte": "facile",
+      "type": "generique-dessin-anime",
+      "intitule": "De quel dessin animé est tiré ce générique ?",
+      "reponses": [
+        {
+          "id": "a",
+          "texte": "Capitaine Flam"
+        },
+        {
+          "id": "b",
+          "texte": "Albator"
+        },
+        {
+          "id": "c",
+          "texte": "Goldorak"
+        },
+        {
+          "id": "d",
+          "texte": "Les Chevaliers du Zodiaque"
+        }
+      ],
+      "bonne": "d",
+      "explication": "Les Chevaliers du Zodiaque : Seiya et les chevaliers d'Athéna.",
+      "artiste": "Les Chevaliers du Zodiaque",
+      "titre": "Les Chevaliers du Zodiaque",
+      "dureeReponse": 20,
+      "urlYoutube": "https://www.youtube.com/watch?v=234a0963oVw",
+      "videoId": "234a0963oVw",
+      "titreVideo": "Les Chevaliers du Zodiaque : le générique de Bernard Minet (Clip officiel)",
+      "chaine": "Génération Club Do",
+      "dureeVideo": 213,
+      "debut": 0,
+      "fin": 14,
+      "sourceDebut": "debut-du-generique",
+      "statutVerification": "integration-testee-plage-estimee",
+      "questionSecours": {
+        "intitule": "Dans quel dessin animé Seiya et ses amis protègent-ils la déesse Athéna ?",
+        "reponses": [
+          {
+            "id": "a",
+            "texte": "Les Chevaliers du Zodiaque"
+          },
+          {
+            "id": "b",
+            "texte": "Albator"
+          },
+          {
+            "id": "c",
+            "texte": "Goldorak"
+          },
+          {
+            "id": "d",
+            "texte": "Saint Seiya Omega"
+          }
+        ],
+        "bonne": "a"
+      }
+    },
+    {
+      "id": "rm-5-03",
+      "manche": 5,
+      "categorie": "Génériques de dessins animés et d'émissions",
+      "annee": 1983,
+      "difficulte": "moyen",
+      "type": "generique-dessin-anime",
+      "intitule": "De quel dessin animé est tiré ce générique ?",
+      "reponses": [
+        {
+          "id": "a",
+          "texte": "Ulysse 31"
+        },
+        {
+          "id": "b",
+          "texte": "Il était une fois... l'espace"
+        },
+        {
+          "id": "c",
+          "texte": "Rémi sans famille"
+        },
+        {
+          "id": "d",
+          "texte": "Les Mystérieuses Cités d'or"
+        }
+      ],
+      "bonne": "d",
+      "explication": "Les Mystérieuses Cités d'or : Esteban, Zia et Tao en quête de la cité perdue.",
+      "artiste": "Les Mystérieuses Cités d'or",
+      "titre": "Les Mystérieuses Cités d'or",
+      "dureeReponse": 20,
+      "urlYoutube": "https://www.youtube.com/watch?v=0x7X4BqvBC4",
+      "videoId": "0x7X4BqvBC4",
+      "titreVideo": "Les mystérieuses cités d'or - Le générique",
+      "chaine": "Les mystérieuses cités d'or - Officielle",
+      "dureeVideo": 107,
+      "debut": 0,
+      "fin": 14,
+      "sourceDebut": "debut-du-generique",
+      "statutVerification": "integration-testee-plage-estimee",
+      "questionSecours": {
+        "intitule": "Dans quel dessin animé Esteban, Zia et Tao partent-ils à la recherche des cités d'or ?",
+        "reponses": [
+          {
+            "id": "a",
+            "texte": "Les Mystérieuses Cités d'or"
+          },
+          {
+            "id": "b",
+            "texte": "Ulysse 31"
+          },
+          {
+            "id": "c",
+            "texte": "Les Mondes engloutis"
+          },
+          {
+            "id": "d",
+            "texte": "Tom Sawyer"
+          }
+        ],
+        "bonne": "a"
+      }
+    },
+    {
+      "id": "rm-5-04",
+      "manche": 5,
+      "categorie": "Génériques de dessins animés et d'émissions",
+      "annee": 1978,
+      "difficulte": "facile",
+      "type": "generique-dessin-anime",
+      "intitule": "De quel dessin animé est tiré ce générique ?",
+      "reponses": [
+        {
+          "id": "a",
+          "texte": "Goldorak"
+        },
+        {
+          "id": "b",
+          "texte": "Albator"
+        },
+        {
+          "id": "c",
+          "texte": "Candy"
+        },
+        {
+          "id": "d",
+          "texte": "Capitaine Flam"
+        }
+      ],
+      "bonne": "a",
+      "explication": "Goldorak, le robot géant arrivé en France en 1978.",
+      "artiste": "Goldorak",
+      "titre": "Goldorak",
+      "dureeReponse": 20,
+      "urlYoutube": "https://www.youtube.com/watch?v=4wVZp158lDY",
+      "videoId": "4wVZp158lDY",
+      "titreVideo": "Goldorak - générique",
+      "chaine": "vertigondry",
+      "dureeVideo": 70,
+      "debut": 0,
+      "fin": 14,
+      "sourceDebut": "debut-du-generique",
+      "statutVerification": "integration-testee-plage-estimee",
+      "questionSecours": {
+        "intitule": "Quel robot géant, piloté par Actarus, défend la Terre dans un dessin animé arrivé en France en 1978 ?",
+        "reponses": [
+          {
+            "id": "a",
+            "texte": "Goldorak"
+          },
+          {
+            "id": "b",
+            "texte": "Mazinger"
+          },
+          {
+            "id": "c",
+            "texte": "Albator"
+          },
+          {
+            "id": "d",
+            "texte": "Gundam"
+          }
+        ],
+        "bonne": "a"
+      }
+    },
+    {
+      "id": "rm-5-05",
+      "manche": 5,
+      "categorie": "Génériques de dessins animés et d'émissions",
+      "annee": 1989,
+      "difficulte": "facile",
+      "type": "generique-dessin-anime",
+      "intitule": "De quel dessin animé est tiré ce générique ?",
+      "reponses": [
+        {
+          "id": "a",
+          "texte": "Les Griffin"
+        },
+        {
+          "id": "b",
+          "texte": "Futurama"
+        },
+        {
+          "id": "c",
+          "texte": "Les Simpson"
+        },
+        {
+          "id": "d",
+          "texte": "South Park"
+        }
+      ],
+      "bonne": "c",
+      "explication": "Les Simpson, la famille la plus célèbre de Springfield.",
+      "artiste": "Les Simpson",
+      "titre": "Les Simpson",
+      "dureeReponse": 20,
+      "urlYoutube": "https://www.youtube.com/watch?v=jfVBrpIhH60",
+      "videoId": "jfVBrpIhH60",
+      "titreVideo": "Simpsons Intro HD",
+      "chaine": "Moreno Candente",
+      "dureeVideo": 113,
+      "debut": 0,
+      "fin": 14,
+      "sourceDebut": "debut-du-generique",
+      "statutVerification": "integration-testee-plage-estimee",
+      "questionSecours": {
+        "intitule": "Quelle famille de dessin animé vit à Springfield ?",
+        "reponses": [
+          {
+            "id": "a",
+            "texte": "Les Griffin"
+          },
+          {
+            "id": "b",
+            "texte": "Les Simpson"
+          },
+          {
+            "id": "c",
+            "texte": "Les Pierrafeu"
+          },
+          {
+            "id": "d",
+            "texte": "Les Belcher"
+          }
+        ],
+        "bonne": "b"
+      }
+    },
+    {
+      "id": "rm-5-06",
+      "manche": 5,
+      "categorie": "Génériques de dessins animés et d'émissions",
+      "annee": 1990,
+      "difficulte": "facile",
+      "type": "generique-emission",
+      "intitule": "De quelle émission est tiré ce générique ?",
+      "reponses": [
+        {
+          "id": "a",
+          "texte": "Intervilles"
+        },
+        {
+          "id": "b",
+          "texte": "Koh-Lanta"
+        },
+        {
+          "id": "c",
+          "texte": "Les Jeux de 20 heures"
+        },
+        {
+          "id": "d",
+          "texte": "Fort Boyard"
+        }
+      ],
+      "bonne": "d",
+      "explication": "Fort Boyard (1990) : les épreuves dans le fort, avec le Père Fouras.",
+      "artiste": "Fort Boyard",
+      "titre": "Fort Boyard",
+      "dureeReponse": 20,
+      "urlYoutube": "https://www.youtube.com/watch?v=7dtDD3D4A7E",
+      "videoId": "7dtDD3D4A7E",
+      "titreVideo": "Fort Boyard - Le Générique",
+      "chaine": "Léa K",
+      "dureeVideo": 179,
+      "debut": 0,
+      "fin": 14,
+      "sourceDebut": "debut-du-generique",
+      "statutVerification": "integration-testee-plage-estimee",
+      "questionSecours": {
+        "intitule": "Quelle émission de jeux se déroule dans un fort au large de l'île d'Oléron avec le Père Fouras ?",
+        "reponses": [
+          {
+            "id": "a",
+            "texte": "Fort Boyard"
+          },
+          {
+            "id": "b",
+            "texte": "Koh-Lanta"
+          },
+          {
+            "id": "c",
+            "texte": "Intervilles"
+          },
+          {
+            "id": "d",
+            "texte": "Pékin Express"
+          }
+        ],
+        "bonne": "a"
+      }
+    },
+    {
+      "id": "rm-5-07",
+      "manche": 5,
+      "categorie": "Génériques de dessins animés et d'émissions",
+      "annee": 1988,
+      "difficulte": "moyen",
+      "type": "generique-emission",
+      "intitule": "De quelle émission est tiré ce générique ?",
+      "reponses": [
+        {
+          "id": "a",
+          "texte": "Questions pour un champion"
+        },
+        {
+          "id": "b",
+          "texte": "Une famille en or"
+        },
+        {
+          "id": "c",
+          "texte": "Le Maillon faible"
+        },
+        {
+          "id": "d",
+          "texte": "Tout le monde veut prendre sa place"
+        }
+      ],
+      "bonne": "a",
+      "explication": "Questions pour un champion (1988), le jeu de culture générale culte de France 3.",
+      "artiste": "Questions pour un champion",
+      "titre": "Questions pour un champion",
+      "dureeReponse": 20,
+      "urlYoutube": "https://www.youtube.com/watch?v=bUid0DTU9_Y",
+      "videoId": "bUid0DTU9_Y",
+      "titreVideo": "France 3 - Questions pour un champion (Générique)",
+      "chaine": "teleclips",
+      "dureeVideo": 18,
+      "debut": 0,
+      "fin": 14,
+      "sourceDebut": "debut-du-generique",
+      "statutVerification": "integration-testee-plage-estimee",
+      "questionSecours": {
+        "intitule": "Quel jeu télévisé de culture générale est diffusé sur France 3 depuis 1988 ?",
+        "reponses": [
+          {
+            "id": "a",
+            "texte": "Questions pour un champion"
+          },
+          {
+            "id": "b",
+            "texte": "Des chiffres et des lettres"
+          },
+          {
+            "id": "c",
+            "texte": "Le Juste Prix"
+          },
+          {
+            "id": "d",
+            "texte": "Pyramide"
+          }
+        ],
+        "bonne": "a"
+      }
+    },
+    {
+      "id": "rm-5-08",
+      "manche": 5,
+      "categorie": "Génériques de dessins animés et d'émissions",
+      "annee": 2000,
+      "difficulte": "facile",
+      "type": "generique-emission",
+      "intitule": "De quelle émission est tiré ce générique ?",
+      "reponses": [
+        {
+          "id": "a",
+          "texte": "Le Juste Prix"
+        },
+        {
+          "id": "b",
+          "texte": "La Roue de la fortune"
+        },
+        {
+          "id": "c",
+          "texte": "Pyramide"
+        },
+        {
+          "id": "d",
+          "texte": "Qui veut gagner des millions ?"
+        }
+      ],
+      "bonne": "d",
+      "explication": "Qui veut gagner des millions ? (2000), le jeu de TF1 avec les quatre jokers.",
+      "artiste": "Qui veut gagner des millions ?",
+      "titre": "Qui veut gagner des millions ?",
+      "dureeReponse": 20,
+      "urlYoutube": "https://www.youtube.com/watch?v=5qImKhY_9zo",
+      "videoId": "5qImKhY_9zo",
+      "titreVideo": "Qui veut gagner des millions générique 2014",
+      "chaine": "génériques de france",
+      "dureeVideo": 33,
+      "debut": 0,
+      "fin": 14,
+      "sourceDebut": "debut-du-generique",
+      "statutVerification": "integration-testee-plage-estimee",
+      "questionSecours": {
+        "intitule": "Dans quel jeu télévisé de TF1 les candidats ont-ils trois jokers pour gagner un million ?",
+        "reponses": [
+          {
+            "id": "a",
+            "texte": "Qui veut gagner des millions ?"
+          },
+          {
+            "id": "b",
+            "texte": "Le Juste Prix"
+          },
+          {
+            "id": "c",
+            "texte": "La Roue de la fortune"
+          },
+          {
+            "id": "d",
+            "texte": "Le Maillon faible"
+          }
+        ],
+        "bonne": "a"
+      }
+    },
+    {
+      "id": "rm-5-09",
+      "manche": 5,
+      "categorie": "Génériques de dessins animés et d'émissions",
+      "annee": 1962,
+      "difficulte": "moyen",
+      "type": "generique-emission",
+      "intitule": "De quelle émission est tiré ce générique ?",
+      "reponses": [
+        {
+          "id": "a",
+          "texte": "Intervilles"
+        },
+        {
+          "id": "b",
+          "texte": "Jeux sans frontières"
+        },
+        {
+          "id": "c",
+          "texte": "Fort Boyard"
+        },
+        {
+          "id": "d",
+          "texte": "Les Jeux de 20 heures"
+        }
+      ],
+      "bonne": "a",
+      "explication": "Intervilles : des villes s'affrontent dans des jeux, avec la célèbre vachette.",
+      "artiste": "Intervilles",
+      "titre": "Intervilles",
+      "dureeReponse": 20,
+      "urlYoutube": "https://www.youtube.com/watch?v=bSpTq65qMwk",
+      "videoId": "bSpTq65qMwk",
+      "titreVideo": "Intervilles - Générique audio complet (2004-2008)",
+      "chaine": "jm blk",
+      "dureeVideo": 76,
+      "debut": 0,
+      "fin": 14,
+      "sourceDebut": "debut-du-generique",
+      "statutVerification": "integration-testee-plage-estimee",
+      "questionSecours": {
+        "intitule": "Dans quelle émission des villes s'affrontent-elles à travers des jeux et une vachette ?",
+        "reponses": [
+          {
+            "id": "a",
+            "texte": "Intervilles"
+          },
+          {
+            "id": "b",
+            "texte": "Fort Boyard"
+          },
+          {
+            "id": "c",
+            "texte": "Jeux sans frontières"
+          },
+          {
+            "id": "d",
+            "texte": "Les Jeux de 20 heures"
+          }
+        ],
+        "bonne": "a"
+      }
+    },
+    {
+      "id": "rm-5-10",
+      "manche": 5,
+      "categorie": "Génériques de dessins animés et d'émissions",
+      "annee": 1988,
+      "difficulte": "facile",
+      "type": "generique-emission",
+      "intitule": "De quelle émission est tiré ce générique ?",
+      "reponses": [
+        {
+          "id": "a",
+          "texte": "Le Bébête Show"
+        },
+        {
+          "id": "b",
+          "texte": "Les Guignols de l'info"
+        },
+        {
+          "id": "c",
+          "texte": "Les Deschiens"
+        },
+        {
+          "id": "d",
+          "texte": "Au théâtre ce soir"
+        }
+      ],
+      "bonne": "b",
+      "explication": "Les Guignols de l'info (1988), l'émission satirique de Canal+.",
+      "artiste": "Les Guignols de l'info",
+      "titre": "Les Guignols de l'info",
+      "dureeReponse": 20,
+      "urlYoutube": "https://www.youtube.com/watch?v=37koP5HRnMo",
+      "videoId": "37koP5HRnMo",
+      "titreVideo": "Les Guignols De L'info - Générique TV",
+      "chaine": "Le Bazar Musical",
+      "dureeVideo": 108,
+      "debut": 0,
+      "fin": 14,
+      "sourceDebut": "debut-du-generique",
+      "statutVerification": "integration-testee-plage-estimee",
+      "questionSecours": {
+        "intitule": "Quelle émission satirique de Canal+ met en scène des marionnettes de personnalités ?",
+        "reponses": [
+          {
+            "id": "a",
+            "texte": "Les Guignols de l'info"
+          },
+          {
+            "id": "b",
+            "texte": "Le Bébête Show"
+          },
+          {
+            "id": "c",
+            "texte": "Les Deschiens"
+          },
+          {
+            "id": "d",
+            "texte": "Groland"
+          }
+        ],
+        "bonne": "a"
+      }
+    },
+    {
+      "id": "rm-6-01",
+      "manche": 6,
+      "categorie": "Culture musicale et télévisuelle",
+      "annee": null,
+      "difficulte": "facile",
+      "type": "culture",
+      "intitule": "Qui présente « Vivement dimanche » sur France 2 depuis 1998 ?",
+      "reponses": [
+        {
+          "id": "a",
+          "texte": "Jean-Pierre Foucault"
+        },
+        {
+          "id": "b",
+          "texte": "Patrick Sébastien"
+        },
+        {
+          "id": "c",
+          "texte": "Michel Drucker"
+        },
+        {
+          "id": "d",
+          "texte": "Julien Lepers"
+        }
+      ],
+      "bonne": "c",
+      "explication": "Michel Drucker présente « Vivement dimanche » depuis 1998.",
+      "artiste": "Vivement dimanche",
+      "titre": "Vivement dimanche",
+      "dureeReponse": 20,
+      "urlYoutube": null,
+      "videoId": null,
+      "debut": null,
+      "fin": null,
+      "statutVerification": "texte-seul",
+      "questionSecours": null
+    },
+    {
+      "id": "rm-6-02",
+      "manche": 6,
+      "categorie": "Culture musicale et télévisuelle",
+      "annee": null,
+      "difficulte": "facile",
+      "type": "culture",
+      "intitule": "Sur quelle chaîne passent « Les Guignols de l'info » ?",
+      "reponses": [
+        {
+          "id": "a",
+          "texte": "Canal+"
+        },
+        {
+          "id": "b",
+          "texte": "TF1"
+        },
+        {
+          "id": "c",
+          "texte": "M6"
+        },
+        {
+          "id": "d",
+          "texte": "France 2"
+        }
+      ],
+      "bonne": "a",
+      "explication": "Les Guignols de l'info sont diffusés sur Canal+ depuis 1988.",
+      "artiste": "Les Guignols de l'info",
+      "titre": "Les Guignols de l'info",
+      "dureeReponse": 20,
+      "urlYoutube": null,
+      "videoId": null,
+      "debut": null,
+      "fin": null,
+      "statutVerification": "texte-seul",
+      "questionSecours": null
+    },
+    {
+      "id": "rm-6-03",
+      "manche": 6,
+      "categorie": "Culture musicale et télévisuelle",
+      "annee": 1987,
+      "difficulte": "facile",
+      "type": "culture",
+      "intitule": "Quelle chanteuse a interprété « La Isla Bonita » ?",
+      "reponses": [
+        {
+          "id": "a",
+          "texte": "Cyndi Lauper"
+        },
+        {
+          "id": "b",
+          "texte": "Madonna"
+        },
+        {
+          "id": "c",
+          "texte": "Whitney Houston"
+        },
+        {
+          "id": "d",
+          "texte": "Kylie Minogue"
+        }
+      ],
+      "bonne": "b",
+      "explication": "« La Isla Bonita » (1987) est un tube de Madonna.",
+      "artiste": "Madonna",
+      "titre": "La Isla Bonita",
+      "dureeReponse": 20,
+      "urlYoutube": null,
+      "videoId": null,
+      "debut": null,
+      "fin": null,
+      "statutVerification": "texte-seul",
+      "questionSecours": null
+    },
+    {
+      "id": "rm-6-04",
+      "manche": 6,
+      "categorie": "Culture musicale et télévisuelle",
+      "annee": 2001,
+      "difficulte": "moyen",
+      "type": "culture",
+      "intitule": "En quelle année a débuté la première saison de « Star Academy » sur TF1 ?",
+      "reponses": [
+        {
+          "id": "a",
+          "texte": "1999"
+        },
+        {
+          "id": "b",
+          "texte": "2001"
+        },
+        {
+          "id": "c",
+          "texte": "2003"
+        },
+        {
+          "id": "d",
+          "texte": "2005"
+        }
+      ],
+      "bonne": "b",
+      "explication": "La première Star Academy a démarré en octobre 2001.",
+      "artiste": "Star Academy",
+      "titre": "Star Academy",
+      "dureeReponse": 20,
+      "urlYoutube": null,
+      "videoId": null,
+      "debut": null,
+      "fin": null,
+      "statutVerification": "texte-seul",
+      "questionSecours": null
+    },
+    {
+      "id": "rm-6-05",
+      "manche": 6,
+      "categorie": "Culture musicale et télévisuelle",
+      "annee": null,
+      "difficulte": "facile",
+      "type": "culture",
+      "intitule": "De quel instrument jouait principalement Jimi Hendrix ?",
+      "reponses": [
+        {
+          "id": "a",
+          "texte": "Le piano"
+        },
+        {
+          "id": "b",
+          "texte": "La batterie"
+        },
+        {
+          "id": "c",
+          "texte": "La guitare"
+        },
+        {
+          "id": "d",
+          "texte": "Le saxophone"
+        }
+      ],
+      "bonne": "c",
+      "explication": "Jimi Hendrix est l'un des plus grands guitaristes de l'histoire du rock.",
+      "artiste": "Jimi Hendrix",
+      "titre": "Jimi Hendrix",
+      "dureeReponse": 20,
+      "urlYoutube": null,
+      "videoId": null,
+      "debut": null,
+      "fin": null,
+      "statutVerification": "texte-seul",
+      "questionSecours": null
+    },
+    {
+      "id": "rm-6-06",
+      "manche": 6,
+      "categorie": "Culture musicale et télévisuelle",
+      "annee": 2001,
+      "difficulte": "facile",
+      "type": "culture",
+      "intitule": "Quelle émission de télé-réalité a enfermé des candidats dans un loft sur M6 en 2001 ?",
+      "reponses": [
+        {
+          "id": "a",
+          "texte": "Koh-Lanta"
+        },
+        {
+          "id": "b",
+          "texte": "Secret Story"
+        },
+        {
+          "id": "c",
+          "texte": "Star Academy"
+        },
+        {
+          "id": "d",
+          "texte": "Loft Story"
+        }
+      ],
+      "bonne": "d",
+      "explication": "Loft Story a été diffusée sur M6 à partir d'avril 2001.",
+      "artiste": "Loft Story",
+      "titre": "Loft Story",
+      "dureeReponse": 20,
+      "urlYoutube": null,
+      "videoId": null,
+      "debut": null,
+      "fin": null,
+      "statutVerification": "texte-seul",
+      "questionSecours": null
+    },
+    {
+      "id": "rm-6-07",
+      "manche": 6,
+      "categorie": "Culture musicale et télévisuelle",
+      "annee": null,
+      "difficulte": "moyen",
+      "type": "culture",
+      "intitule": "Quel chanteur américain est surnommé « le Boss » ?",
+      "reponses": [
+        {
+          "id": "a",
+          "texte": "Bruce Springsteen"
+        },
+        {
+          "id": "b",
+          "texte": "Bob Dylan"
+        },
+        {
+          "id": "c",
+          "texte": "Elvis Presley"
+        },
+        {
+          "id": "d",
+          "texte": "Billy Joel"
+        }
+      ],
+      "bonne": "a",
+      "explication": "Bruce Springsteen est surnommé « The Boss ».",
+      "artiste": "Bruce Springsteen",
+      "titre": "Bruce Springsteen",
+      "dureeReponse": 20,
+      "urlYoutube": null,
+      "videoId": null,
+      "debut": null,
+      "fin": null,
+      "statutVerification": "texte-seul",
+      "questionSecours": null
+    },
+    {
+      "id": "rm-6-08",
+      "manche": 6,
+      "categorie": "Culture musicale et télévisuelle",
+      "annee": null,
+      "difficulte": "facile",
+      "type": "culture",
+      "intitule": "Qui présente « N'oubliez pas les paroles ! » sur France 2 ?",
+      "reponses": [
+        {
+          "id": "a",
+          "texte": "Nagui"
+        },
+        {
+          "id": "b",
+          "texte": "Arthur"
+        },
+        {
+          "id": "c",
+          "texte": "Laurent Ruquier"
+        },
+        {
+          "id": "d",
+          "texte": "Christophe Dechavanne"
+        }
+      ],
+      "bonne": "a",
+      "explication": "Nagui présente « N'oubliez pas les paroles ! » depuis 2007.",
+      "artiste": "N'oubliez pas les paroles !",
+      "titre": "N'oubliez pas les paroles !",
+      "dureeReponse": 20,
+      "urlYoutube": null,
+      "videoId": null,
+      "debut": null,
+      "fin": null,
+      "statutVerification": "texte-seul",
+      "questionSecours": null
+    },
+    {
+      "id": "rm-6-09",
+      "manche": 6,
+      "categorie": "Culture musicale et télévisuelle",
+      "annee": null,
+      "difficulte": "facile",
+      "type": "culture",
+      "intitule": "Quel groupe a chanté « We Will Rock You » ?",
+      "reponses": [
+        {
+          "id": "a",
+          "texte": "Kiss"
+        },
+        {
+          "id": "b",
+          "texte": "AC/DC"
+        },
+        {
+          "id": "c",
+          "texte": "Genesis"
+        },
+        {
+          "id": "d",
+          "texte": "Queen"
+        }
+      ],
+      "bonne": "d",
+      "explication": "« We Will Rock You » (1977) est un classique de Queen.",
+      "artiste": "Queen",
+      "titre": "We Will Rock You",
+      "dureeReponse": 20,
+      "urlYoutube": null,
+      "videoId": null,
+      "debut": null,
+      "fin": null,
+      "statutVerification": "texte-seul",
+      "questionSecours": null
+    },
+    {
+      "id": "rm-6-10",
+      "manche": 6,
+      "categorie": "Culture musicale et télévisuelle",
+      "annee": null,
+      "difficulte": "facile",
+      "type": "culture",
+      "intitule": "Quel chanteur français est surnommé « l'idole des jeunes » ?",
+      "reponses": [
+        {
+          "id": "a",
+          "texte": "Eddy Mitchell"
+        },
+        {
+          "id": "b",
+          "texte": "Claude François"
+        },
+        {
+          "id": "c",
+          "texte": "Johnny Hallyday"
+        },
+        {
+          "id": "d",
+          "texte": "Jacques Dutronc"
+        }
+      ],
+      "bonne": "c",
+      "explication": "Johnny Hallyday est surnommé « l'idole des jeunes ».",
+      "artiste": "Johnny Hallyday",
+      "titre": "Johnny Hallyday",
+      "dureeReponse": 20,
+      "urlYoutube": null,
+      "videoId": null,
+      "debut": null,
+      "fin": null,
+      "statutVerification": "texte-seul",
+      "questionSecours": null
+    }
+  ]
+}

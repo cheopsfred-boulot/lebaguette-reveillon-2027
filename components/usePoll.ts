@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { Instantane } from "@/lib/types";
 
 /** Interroge /api/etat toutes les 2 s. `decalage` = heure du serveur moins heure de ce poste. */
-export function usePoll(joueur?: string | null, actif = true) {
+export function usePoll(joueur?: string | null, actif = true, vue?: "ecran") {
   const [snap, setSnap] = useState<Instantane | null>(null);
   const [decalage, setDecalage] = useState(0);
   const [hors, setHors] = useState(false);
@@ -15,7 +15,10 @@ export function usePoll(joueur?: string | null, actif = true) {
     if (enCours.current) return;
     enCours.current = true;
     try {
-      const r = await fetch(`/api/etat${joueur ? `?joueur=${encodeURIComponent(joueur)}` : ""}`, { cache: "no-store" });
+      const params = new URLSearchParams();
+      if (joueur) params.set("joueur", joueur);
+      if (vue) params.set("vue", vue);
+      const r = await fetch(`/api/etat${params.size ? `?${params}` : ""}`, { cache: "no-store" });
       if (!r.ok) throw new Error(String(r.status));
       const s: Instantane = await r.json();
       setSnap(s);
@@ -27,7 +30,7 @@ export function usePoll(joueur?: string | null, actif = true) {
     } finally {
       enCours.current = false;
     }
-  }, [joueur]);
+  }, [joueur, vue]);
 
   useEffect(() => {
     if (!actif) return;

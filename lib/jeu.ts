@@ -1,25 +1,26 @@
 import { JEU, LIMITES } from "./config";
-import { QUESTIONS } from "./questions";
+import { BANQUES, questionJouee, questionsDe, trouverBanque } from "./questions";
 import { points } from "./score";
 import { lire, repondre, transition } from "./store";
 import type { Brut, Classement, Instantane, Jeu } from "./types";
 
-const dureeMs = (q: number) => (QUESTIONS[q]?.duree ?? JEU.dureeQuestion) * 1000;
+const dureeMs = (j: Pick<Jeu, "banque">, q: number) => (questionsDe(j.banque)[q]?.duree ?? JEU.dureeQuestion) * 1000;
 
 /** Étape qui suit la révélation (ou le bilan) : bilan toutes les N questions, question suivante, ou podium. */
 export function apres(j: Jeu, now: number): Jeu {
   const n = j.q + 1;
+  const frais = { debut: now, pause: 0 };
   if (j.phase === "reveal") {
-    if (n >= j.total) return { ...j, phase: "podium", debut: now };
-    if (n % JEU.bilanTousLes === 0) return { ...j, phase: "bilan", debut: now };
+    if (n >= j.total) return { ...j, ...frais, phase: "podium" };
+    if (n % (trouverBanque(j.banque).bilanTousLes ?? JEU.bilanTousLes) === 0) return { ...j, ...frais, phase: "bilan" };
   }
-  return { ...j, phase: "question", q: n, debut: now };
+  return { ...j, ...frais, phase: "question", q: n, secours: false };
 }
 
 /** Étape suivante en mode automatique, ou null si rien à faire. */
 function suivant(j: Jeu, now: number): Jeu | null {
-  if (!j.auto) return null;
-  if (j.phase === "question" && now >= j.debut + dureeMs(j.q)) return { ...j, phase: "reveal", debut: now };
+  if (!j.auto || j.pause) return null; // en pause, plus rien n'avance
+  if (j.phase === "question" && now >= j.debut + dureeMs(j, j.q)) return { ...j, phase: "reveal", debut: now, pause: 0 };
   if (j.phase === "reveal" && now >= j.debut + JEU.dureeRevelation * 1000) return apres(j, now);
   if (j.phase === "bilan" && now >= j.debut + JEU.dureeBilan * 1000) return apres(j, now);
   return null;
@@ -34,7 +35,8 @@ const classer = (scores: Brut["scores"]): Classement[] => {
 };
 
 /** Vue publique de l'état. `bonne` n'en sort qu'à la révélation (ou pour l'animateur). */
-export async function instantane(joueur?: string, admin = false): Promise<Instantane> {
+/** `ecran` : vue de la télévision, la seule à recevoir l'extrait vidéo (son identifiant trahirait la réponse). */
+export async function instantane(joueur?: string, admin = false, ecran = false): Promise<Instantane> {
   let brut = await lire(joueur);
   const now = Date.now();
   const prochain = suivant(brut.jeu, now);
@@ -43,7 +45,9 @@ export async function instantane(joueur?: string, admin = false): Promise<Instan
     brut = await lire(joueur);
   }
   const { jeu } = brut;
-  const q = QUESTIONS[jeu.q];
+  const liste = questionsDe(jeu.banque);
+  const brute = liste[jeu.q];
+  const q = questionJouee(brute, jeu.secours);
   const enCours = jeu.phase === "question" || jeu.phase === "reveal";
   const revele = jeu.phase === "reveal" || jeu.phase === "podium";
   const tous = classer(brut.scores);
@@ -54,8 +58,10 @@ export async function instantane(joueur?: string, admin = false): Promise<Instan
     jeu,
     maintenant: now,
     fin:
-      jeu.phase === "question"
-        ? jeu.debut + dureeMs(jeu.q)
+      jeu.pause
+        ? null // chrono figé pendant la pause
+        : jeu.phase === "question"
+        ? jeu.debut + dureeMs(jeu, jeu.q)
         : jeu.auto && jeu.phase === "reveal"
           ? jeu.debut + JEU.dureeRevelation * 1000
           : jeu.auto && jeu.phase === "bilan"
@@ -70,9 +76,14 @@ export async function instantane(joueur?: string, admin = false): Promise<Instan
             texte: q.texte,
             choix: q.choix,
             ...(revele || admin ? { bonne: q.bonne, explication: q.explication } : {}),
+            ...((ecran || admin) && q.media ? { media: q.media } : {}),
+            ...(jeu.secours && brute?.secours ? { secours: true } : {}),
+            ...(q.media ? { extrait: true } : {}),
           }
         : null,
-    nbBanque: QUESTIONS.length,
+    titreBilan: jeu.phase === "bilan" && brute?.manche ? brute.cat : null,
+    banque: { id: trouverBanque(jeu.banque).id, titre: trouverBanque(jeu.banque).titre, nb: liste.length, extraits: liste.some((x) => x.media), bilanTousLes: trouverBanque(jeu.banque).bilanTousLes ?? JEU.bilanTousLes },
+    banques: BANQUES.map((b) => ({ id: b.id, titre: b.titre, description: b.description, nb: b.questions.length })),
     nbJoueurs: brut.scores.length,
     joueurs:
       jeu.phase === "lobby"
@@ -102,12 +113,12 @@ export type ResultatReponse = "ok" | "deja" | "inconnu" | "ferme" | "invalide";
 /** Valide et enregistre une réponse. Le score est calculé ici, avec l'heure du serveur. */
 export async function enregistrerReponse(joueur: string, q: number, choix: number): Promise<ResultatReponse> {
   const { jeu } = await lire();
-  const question = QUESTIONS[q];
+  const question = questionJouee(questionsDe(jeu.banque)[q], jeu.secours);
   if (!question || !Number.isInteger(choix) || choix < 0 || choix >= question.choix.length) return "invalide";
   const now = Date.now();
-  if (jeu.phase !== "question" || jeu.q !== q || now > jeu.debut + dureeMs(q) + JEU.graceMs) return "ferme";
-  const restant = jeu.debut + dureeMs(q) - now;
-  return repondre(joueur, q, choix, points(choix === question.bonne, restant, dureeMs(q)));
+  if (jeu.phase !== "question" || jeu.pause || jeu.q !== q || now > jeu.debut + dureeMs(jeu, q) + JEU.graceMs) return "ferme";
+  const restant = jeu.debut + dureeMs(jeu, q) - now;
+  return repondre(joueur, q, choix, points(choix === question.bonne, restant, dureeMs(jeu, q)));
 }
 
 export { LIMITES };

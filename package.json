@@ -5,7 +5,12 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "verifier": "node scripts/verifier-questions.mjs",
+    "pack:construire": "node scripts/pack-musique-tv/construire-json.mjs",
+    "pack:chercher": "node scripts/pack-musique-tv/rechercher-videos.mjs",
+    "simulation:pack": "node scripts/simulation-pack.mjs",
+    "pack:integration": "node scripts/pack-musique-tv/tester-integration.mjs"
   },
   "engines": {
     "node": ">=22"
