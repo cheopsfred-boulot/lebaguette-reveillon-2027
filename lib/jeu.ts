@@ -6,12 +6,22 @@ import type { Brut, Classement, Instantane, Jeu } from "./types";
 
 const dureeMs = (q: number) => (QUESTIONS[q]?.duree ?? JEU.dureeQuestion) * 1000;
 
+/** Étape qui suit la révélation (ou le bilan) : bilan toutes les N questions, question suivante, ou podium. */
+export function apres(j: Jeu, now: number): Jeu {
+  const n = j.q + 1;
+  if (j.phase === "reveal") {
+    if (n >= j.total) return { ...j, phase: "podium", debut: now };
+    if (n % JEU.bilanTousLes === 0) return { ...j, phase: "bilan", debut: now };
+  }
+  return { ...j, phase: "question", q: n, debut: now };
+}
+
 /** Étape suivante en mode automatique, ou null si rien à faire. */
 function suivant(j: Jeu, now: number): Jeu | null {
   if (!j.auto) return null;
   if (j.phase === "question" && now >= j.debut + dureeMs(j.q)) return { ...j, phase: "reveal", debut: now };
-  if (j.phase === "reveal" && now >= j.debut + JEU.dureeRevelation * 1000)
-    return j.q + 1 < j.total ? { ...j, phase: "question", q: j.q + 1, debut: now } : { ...j, phase: "podium", debut: now };
+  if (j.phase === "reveal" && now >= j.debut + JEU.dureeRevelation * 1000) return apres(j, now);
+  if (j.phase === "bilan" && now >= j.debut + JEU.dureeBilan * 1000) return apres(j, now);
   return null;
 }
 
@@ -43,7 +53,14 @@ export async function instantane(joueur?: string, admin = false): Promise<Instan
   return {
     jeu,
     maintenant: now,
-    fin: jeu.phase === "question" ? jeu.debut + dureeMs(jeu.q) : jeu.phase === "reveal" && jeu.auto ? jeu.debut + JEU.dureeRevelation * 1000 : null,
+    fin:
+      jeu.phase === "question"
+        ? jeu.debut + dureeMs(jeu.q)
+        : jeu.auto && jeu.phase === "reveal"
+          ? jeu.debut + JEU.dureeRevelation * 1000
+          : jeu.auto && jeu.phase === "bilan"
+            ? jeu.debut + JEU.dureeBilan * 1000
+            : null,
     question:
       enCours && q
         ? {
@@ -57,7 +74,10 @@ export async function instantane(joueur?: string, admin = false): Promise<Instan
         : null,
     nbBanque: QUESTIONS.length,
     nbJoueurs: brut.scores.length,
-    joueurs: jeu.phase === "lobby" ? brut.scores.map((s) => s.pseudo).sort((a, b) => a.localeCompare(b, "fr")).slice(0, 80) : [],
+    joueurs:
+      jeu.phase === "lobby"
+        ? brut.scores.map((s) => ({ id: s.id, pseudo: s.pseudo, photo: s.photo })).sort((a, b) => a.pseudo.localeCompare(b.pseudo, "fr")).slice(0, 80)
+        : [],
     nbReponses,
     repartition: revele && q ? q.choix.map((_, i) => brut.repartition[i] ?? 0) : null,
     classement: tous.slice(0, 10),
@@ -65,7 +85,9 @@ export async function instantane(joueur?: string, admin = false): Promise<Instan
       ? {
           id: lui.id,
           pseudo: lui.pseudo,
+          photo: lui.photo,
           points: lui.points,
+          bonnes: lui.bonnes,
           rang: lui.rang,
           choix: brut.moi?.choix ?? null,
           gain: revele ? (brut.moi?.points ?? 0) : null,

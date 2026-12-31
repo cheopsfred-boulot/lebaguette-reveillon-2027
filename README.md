@@ -8,6 +8,8 @@ Quiz multijoueur en direct. Next.js, TypeScript, Neon PostgreSQL, Vercel. Pas de
 | `/ecran` | Projection (télévision) : QR code, question, résultats, podium |
 | `/animateur` | Animateur (protégé par code) : lancer, révéler, suivant, mode automatique, retirer un joueur, rejouer |
 
+Photo facultative à l'inscription (recadrée en carré, 128 px, quelques Ko, affichée sur l'écran et dans les classements). Bilan des scores et des bonnes réponses toutes les 5 questions (`JEU.bilanTousLes` dans `lib/config.ts`).
+
 Rafraîchissement : interrogation toutes les 2 s. Score : 500 pts + jusqu'à 500 de bonus de rapidité, calculé côté serveur.
 
 ## Essayer en local
@@ -43,4 +45,4 @@ ANIMATEUR_CODE=un-code-de-12-car AUTO=1 node scripts/simulation.mjs http://local
 
 ## Données personnelles
 
-Seul le pseudo est conservé, avec les réponses. « Tout effacer » dans `/animateur` supprime tout.
+Le pseudo, la photo facultative (petit JPEG, affiché sur l'écran de la soirée) et les réponses sont conservés. L'animateur peut retirer un joueur dont la photo ne convient pas. Ne publie pas l'adresse du site : la photo d'un joueur est lisible par quiconque connaît son identifiant interne. « Tout effacer » dans `/animateur` supprime tout.

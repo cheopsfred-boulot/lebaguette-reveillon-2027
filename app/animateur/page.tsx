@@ -1,6 +1,8 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
+import Avatar from "@/components/Avatar";
 import Compte from "@/components/Compte";
+import { JEU } from "@/lib/config";
 import type { Instantane } from "@/lib/types";
 
 const CLE = "liveinteract-code";
@@ -76,7 +78,7 @@ export default function Animateur() {
       {snap && jeu && (
         <>
           <p className="meta">
-            {jeu.phase === "lobby" ? "Salon" : jeu.phase === "podium" ? "Podium" : `Question ${jeu.q + 1}/${jeu.total} · ${jeu.phase === "question" ? "en cours" : "révélée"}`}
+            {jeu.phase === "lobby" ? "Salon" : jeu.phase === "podium" ? "Podium" : jeu.phase === "bilan" ? `Bilan après ${jeu.q + 1} questions` : `Question ${jeu.q + 1}/${jeu.total} · ${jeu.phase === "question" ? "en cours" : "révélée"}`}
             <Compte fin={snap.fin} decalage={decalage} />
           </p>
           <p>{snap.nbJoueurs} joueur{snap.nbJoueurs > 1 ? "s" : ""} · {snap.nbReponses} réponse{snap.nbReponses > 1 ? "s" : ""} · mode {jeu.auto ? "automatique" : "manuel"}</p>
@@ -98,7 +100,11 @@ export default function Animateur() {
             </div>
           )}
           {jeu.phase === "question" && <button className="principal" onClick={() => agir("reveler")}>Révéler la réponse</button>}
-          {jeu.phase === "reveal" && <button className="principal" onClick={() => agir("suivant")}>{jeu.q + 1 < jeu.total ? "Question suivante" : "Voir le podium"}</button>}
+          {(jeu.phase === "reveal" || jeu.phase === "bilan") && (
+            <button className="principal" onClick={() => agir("suivant")}>
+              {jeu.phase === "reveal" && jeu.q + 1 >= jeu.total ? "Voir le podium" : jeu.phase === "reveal" && (jeu.q + 1) % JEU.bilanTousLes === 0 ? "Afficher le bilan des scores" : "Question suivante"}
+            </button>
+          )}
           {jeu.phase !== "lobby" && jeu.phase !== "podium" && (
             <label className="option"><input type="checkbox" checked={jeu.auto} onChange={(e) => agir("auto", { valeur: e.target.checked })} />Enchaînement automatique</label>
           )}
@@ -106,7 +112,7 @@ export default function Animateur() {
           <h2>Joueurs</h2>
           <ul className="joueurs">
             {(snap.tous ?? []).map((j) => (
-              <li key={j.id}>{j.rang}. {j.pseudo} <span>{j.points} pts</span><button onClick={() => agir("retirer", { id: j.id })} aria-label={`Retirer ${j.pseudo}`}>Retirer</button></li>
+              <li key={j.id}><Avatar id={j.id} pseudo={j.pseudo} photo={j.photo} />{j.rang}. {j.pseudo} <span>{j.points} pts · {j.bonnes} bonnes</span><button onClick={() => agir("retirer", { id: j.id })} aria-label={`Retirer ${j.pseudo}`}>Retirer</button></li>
             ))}
           </ul>
 

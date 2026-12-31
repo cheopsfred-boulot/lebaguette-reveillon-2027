@@ -1,4 +1,5 @@
 "use client";
+import Avatar from "@/components/Avatar";
 import Compte from "@/components/Compte";
 import QR from "@/components/QR";
 import { usePoll } from "@/components/usePoll";
@@ -16,7 +17,7 @@ export default function Ecran() {
     <main className="ecran">
       <header>
         <span>{SOIREE.titre} · {SOIREE.sousTitre}</span>
-        <p>{q ? `Question ${q.index + 1} sur ${q.total} · ${q.cat}` : ""}</p>
+        <p>{q ? `Question ${q.index + 1} sur ${q.total} · ${q.cat}` : jeu.phase === "bilan" ? `Bilan après ${jeu.q + 1} questions` : ""}</p>
         <Compte fin={snap.fin} decalage={decalage} />
       </header>
       {hors && <p className="bandeau">Connexion perdue, on réessaie…</p>}
@@ -29,7 +30,7 @@ export default function Ecran() {
             <p className="gros nb">{snap.nbJoueurs} joueur{snap.nbJoueurs > 1 ? "s" : ""}</p>
           </div>
           <QR chemin="/" titre="QR code pour rejoindre la partie" />
-          <ul className="pseudos">{snap.joueurs.map((p) => <li key={p}>{p}</li>)}</ul>
+          <ul className="pseudos">{snap.joueurs.map((j) => <li key={j.id}><Avatar id={j.id} pseudo={j.pseudo} photo={j.photo} />{j.pseudo}</li>)}</ul>
         </section>
       )}
 
@@ -53,10 +54,30 @@ export default function Ecran() {
             {jeu.phase === "question" ? `${snap.nbReponses} réponse${snap.nbReponses > 1 ? "s" : ""} sur ${snap.nbJoueurs}` : q.explication ?? ""}
             {jeu.phase === "reveal" && (
               <ol className="top5">
-                {snap.classement.slice(0, 5).map((c) => <li key={c.id}><b>{c.rang}</b> {c.pseudo} <span>{c.points}</span></li>)}
+                {snap.classement.slice(0, 5).map((c) => <li key={c.id}><b>{c.rang}</b><Avatar id={c.id} pseudo={c.pseudo} photo={c.photo} />{c.pseudo} <span>{c.points}</span></li>)}
               </ol>
             )}
           </footer>
+        </section>
+      )}
+
+      {jeu.phase === "bilan" && (
+        <section className="bilan">
+          <h1>Le classement</h1>
+          <ol>
+            {snap.classement.map((c) => (
+              <li key={c.id}>
+                <b>{c.rang}</b>
+                <Avatar id={c.id} pseudo={c.pseudo} photo={c.photo} />
+                <strong>{c.pseudo}</strong>
+                <span className="stats">
+                  <span className="pts">{c.points}<small> pts</small></span>
+                  <span className="bonnes">{c.bonnes} / {jeu.q + 1}<small> bonnes réponses</small></span>
+                </span>
+              </li>
+            ))}
+          </ol>
+          <p className="mention">Scores après {jeu.q + 1} questions sur {jeu.total}</p>
         </section>
       )}
 
@@ -68,13 +89,13 @@ export default function Ecran() {
               const c = snap.classement[i];
               return c ? (
                 <div key={c.id} className={`marche m${i}`}>
-                  <strong>{c.pseudo}</strong><span>{c.points} pts</span><b>{c.rang}</b>
+                  <Avatar id={c.id} pseudo={c.pseudo} photo={c.photo} /><strong>{c.pseudo}</strong><span>{c.points} pts · {c.bonnes} bonnes</span><b>{c.rang}</b>
                 </div>
               ) : <div key={i} />;
             })}
           </div>
           <ol className="suite">
-            {snap.classement.slice(3, 10).map((c) => <li key={c.id}><b>{c.rang}</b> {c.pseudo} <span>{c.points}</span></li>)}
+            {snap.classement.slice(3, 10).map((c) => <li key={c.id}><b>{c.rang}</b>{c.pseudo} <span>{c.points}</span></li>)}
           </ol>
           <p className="voeux">Bonne année 2027 !</p>
         </section>

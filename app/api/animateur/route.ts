@@ -1,6 +1,6 @@
 import { createHash, timingSafeEqual } from "node:crypto";
 import { erreur, json, proteger } from "@/lib/http";
-import { instantane } from "@/lib/jeu";
+import { apres, instantane } from "@/lib/jeu";
 import { QUESTIONS } from "@/lib/questions";
 import { ecrireJeu, lire, reinitialiser, retirerJoueur, transition } from "@/lib/store";
 
@@ -30,8 +30,7 @@ export const POST = (req: Request) =>
         if (jeu.phase === "question") await transition(jeu, { ...jeu, phase: "reveal", debut: now });
         break;
       case "suivant":
-        if (jeu.phase === "reveal")
-          await transition(jeu, jeu.q + 1 < jeu.total ? { ...jeu, phase: "question", q: jeu.q + 1, debut: now } : { ...jeu, phase: "podium", debut: now });
+        if (jeu.phase === "reveal" || jeu.phase === "bilan") await transition(jeu, apres(jeu, now));
         break;
       case "auto":
         await ecrireJeu({ ...jeu, auto: Boolean(b.valeur) });

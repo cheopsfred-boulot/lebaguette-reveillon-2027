@@ -1,6 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
+import Avatar from "@/components/Avatar";
 import Compte, { useRestant } from "@/components/Compte";
+import { redimensionner } from "@/components/photo";
 import { usePoll } from "@/components/usePoll";
 import { SOIREE } from "@/lib/config";
 
@@ -11,6 +13,7 @@ export default function Joueur() {
   const [id, setId] = useState<string | null | undefined>(undefined); // undefined = lecture du stockage local
   const [pseudo, setPseudo] = useState("");
   const [saisie, setSaisie] = useState("");
+  const [photo, setPhoto] = useState<string | null>(null);
   const [message, setMessage] = useState("");
   const [envoi, setEnvoi] = useState(false);
   const [local, setLocal] = useState<{ q: number; choix: number } | null>(null);
@@ -39,12 +42,24 @@ export default function Joueur() {
 
   const restant = useRestant(snap?.fin ?? null, decalage);
 
+  async function choisirPhoto(e: React.ChangeEvent<HTMLInputElement>) {
+    const f = e.target.files?.[0];
+    e.target.value = "";
+    if (!f) return;
+    try {
+      setPhoto(await redimensionner(f));
+      setMessage("");
+    } catch {
+      setMessage("Cette photo n'a pas pu être lue. Essaie-en une autre, ou continue sans photo.");
+    }
+  }
+
   async function rejoindre(e: React.FormEvent) {
     e.preventDefault();
     setEnvoi(true);
     setMessage("");
     try {
-      const r = await fetch("/api/rejoindre", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ pseudo: saisie }) });
+      const r = await fetch("/api/rejoindre", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ pseudo: saisie, photo }) });
       const b = await r.json();
       if (!r.ok) return setMessage(b.erreur ?? "Impossible de rejoindre.");
       localStorage.setItem(CLE, JSON.stringify(b));
@@ -87,6 +102,18 @@ export default function Joueur() {
             <span>Ton pseudo</span>
             <input value={saisie} onChange={(e) => setSaisie(e.target.value)} maxLength={20} autoComplete="off" autoCapitalize="words" required />
           </label>
+          <div className="champ photo">
+            <span>Ta photo <small>(facultatif)</small></span>
+            <div className="photo-ligne">
+              {photo ? <img className="avatar grand" src={photo} alt="Aperçu de ta photo" /> : <span className="avatar grand initiale" style={{ background: "#3a4392" }} aria-hidden="true">{saisie.trim().charAt(0).toUpperCase() || "?"}</span>}
+              <label className="bouton">
+                {photo ? "Changer" : "Prendre ou choisir une photo"}
+                <input type="file" accept="image/*" onChange={choisirPhoto} hidden />
+              </label>
+              {photo && <button type="button" className="bouton" onClick={() => setPhoto(null)}>Retirer</button>}
+            </div>
+            <small className="mention">Elle sera affichée sur l'écran de la soirée, à côté de ton pseudo.</small>
+          </div>
           {message && <p className="avis ko" role="alert">{message}</p>}
           <button className="principal" disabled={envoi || saisie.trim().length < 2}>Rejoindre la partie</button>
         </form>
@@ -100,7 +127,7 @@ export default function Joueur() {
   return (
     <main className="mobile jeu">
       <header className="barre">
-        <strong>{pseudo}</strong>
+        <strong className="moi">{snap?.moi && <Avatar id={snap.moi.id} pseudo={snap.moi.pseudo} photo={snap.moi.photo} />}{pseudo}</strong>
         <span>{snap?.moi ? `${snap.moi.points} pts` : ""}</span>
       </header>
       {hors && <p className="avis ko" role="status">Connexion perdue, on réessaie…</p>}
@@ -146,13 +173,24 @@ export default function Joueur() {
         </section>
       )}
 
+      {jeu?.phase === "bilan" && snap?.moi && (
+        <section className="attente">
+          <p className="meta">Bilan après {jeu.q + 1} question{jeu.q + 1 > 1 ? "s" : ""}</p>
+          <h1>{snap.moi.rang}{snap.moi.rang === 1 ? "er" : "e"} sur {snap.nbJoueurs}</h1>
+          <p className="gain">{snap.moi.bonnes} / {jeu.q + 1}</p>
+          <p>bonne{snap.moi.bonnes > 1 ? "s" : ""} réponse{snap.moi.bonnes > 1 ? "s" : ""} · {snap.moi.points} pts</p>
+          <p className="mention">Le classement est à l'écran. {jeu.auto ? `La suite arrive dans quelques secondes.` : "L'animateur lance la suite."}</p>
+        </section>
+      )}
+
       {jeu?.phase === "podium" && snap?.moi && (
         <section className="attente">
           <h1>Partie terminée</h1>
           <p className="gain">{snap.moi.rang}{snap.moi.rang === 1 ? "er" : "e"} · {snap.moi.points} pts</p>
+          <p>{snap.moi.bonnes} bonne{snap.moi.bonnes > 1 ? "s" : ""} réponse{snap.moi.bonnes > 1 ? "s" : ""} sur {jeu.total}</p>
           <ol className="top">
             {snap.classement.slice(0, 3).map((c) => (
-              <li key={c.id}><b>{c.rang}</b> {c.pseudo} <span>{c.points} pts</span></li>
+              <li key={c.id}><b>{c.rang}</b><Avatar id={c.id} pseudo={c.pseudo} photo={c.photo} />{c.pseudo} <span>{c.points} pts</span></li>
             ))}
           </ol>
           <p>Bonne année 2027 !</p>

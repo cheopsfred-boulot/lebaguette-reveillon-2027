@@ -83,3 +83,29 @@ form { display: grid; gap: 1.2rem; }
 .suite { display: flex; flex-wrap: wrap; justify-content: center; gap: .3em 2em; font-size: calc(1.8 * var(--u)); } .suite li { gap: .5em; }
 .voeux { font-size: calc(3 * var(--u)); color: var(--rose); font-weight: 800; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* Avatars (photo redimensionnée ou initiale) */
+.avatar { width: 2.2rem; height: 2.2rem; border-radius: 50%; object-fit: cover; flex: none; display: inline-grid; place-items: center; font-weight: 800; color: #10122e; vertical-align: middle; background: #232a63; }
+.avatar.grand, .champ.photo .avatar.grand { display: inline-grid; place-items: center; width: 5rem; height: 5rem; font-size: 2rem; color: #fff; margin: 0; }
+.moi { display: inline-flex; align-items: center; gap: .6rem; }
+.photo-ligne { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; margin-bottom: .4rem; }
+.bouton { display: inline-block; background: #232a63; border: 1px solid #3a4392; border-radius: .6rem; padding: .7rem 1rem; font-weight: 700; cursor: pointer; min-height: 2.75rem; }
+.joueurs li .avatar { margin-right: .6rem; }
+.pseudos .avatar, .top5 .avatar, .suite .avatar, .bilan .avatar { width: 1.6em; height: 1.6em; font-size: .9em; }
+.pseudos li { display: flex; align-items: center; gap: .5em; padding-left: .3em; }
+.top li { align-items: center; }
+.marche .avatar { width: 3.2em; height: 3.2em; margin: 0 auto .2em; font-size: .8em; }
+
+/* Bilan toutes les 5 questions (écran projeté) */
+.bilan { display: grid; grid-template-rows: auto 1fr auto; gap: calc(1.4 * var(--u)); min-height: 0; }
+.bilan h1 { font-size: calc(5.4 * var(--u)); color: var(--or); text-align: center; }
+.bilan ol { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(5, minmax(0, 1fr)); grid-auto-flow: column; gap: calc(1 * var(--u)) calc(2.5 * var(--u)); min-height: 0; }
+.bilan li { display: grid; grid-template-columns: 2ch calc(5 * var(--u)) minmax(0, 1fr) auto; align-items: center; gap: calc(1.2 * var(--u)); background: #171d4a; border-radius: calc(1 * var(--u)); padding: 0 calc(1.4 * var(--u)); font-size: calc(2.4 * var(--u)); min-height: 0; }
+.bilan li .avatar { width: calc(5 * var(--u)); height: calc(5 * var(--u)); font-size: calc(2.6 * var(--u)); }
+.bilan li > b { color: var(--or); font-size: 1.2em; text-align: center; }
+.bilan li strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bilan small { font-size: .55em; color: var(--gris); font-weight: 600; }
+.bilan .stats { display: grid; justify-items: end; line-height: 1.15; }
+.bilan .bonnes { color: var(--vert); font-weight: 800; font-size: .72em; }
+.bilan .pts { color: var(--or); font-weight: 800; }
+.bilan .mention { text-align: center; font-size: calc(1.8 * var(--u)); }

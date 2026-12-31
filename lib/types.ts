@@ -1,4 +1,4 @@
-export type Phase = "lobby" | "question" | "reveal" | "podium";
+export type Phase = "lobby" | "question" | "reveal" | "bilan" | "podium";
 
 export type Jeu = { phase: Phase; q: number; debut: number; auto: boolean; total: number };
 
@@ -12,7 +12,7 @@ export type Question = {
   duree?: number;
 };
 
-export type LigneScore = { id: string; pseudo: string; points: number };
+export type LigneScore = { id: string; pseudo: string; points: number; bonnes: number; photo: boolean };
 export type Classement = LigneScore & { rang: number };
 
 /** Données brutes lues en base, avant mise en forme. */
@@ -38,10 +38,10 @@ export type Instantane = {
   };
   nbBanque: number;
   nbJoueurs: number;
-  joueurs: string[]; // pseudos, au salon seulement
+  joueurs: { id: string; pseudo: string; photo: boolean }[]; // au salon seulement
   nbReponses: number;
   repartition: number[] | null; // après la révélation seulement
   classement: Classement[]; // top 10
-  moi: null | { id: string; pseudo: string; points: number; rang: number; choix: number | null; gain: number | null };
+  moi: null | { id: string; pseudo: string; photo: boolean; points: number; bonnes: number; rang: number; choix: number | null; gain: number | null };
   tous?: Classement[]; // animateur seulement
 };
